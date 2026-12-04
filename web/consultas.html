@@ -1,20 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EMPS - Nova Consulta</title>
 
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* =========================================
-           RESET
-        ========================================= */
-
         * {
             margin: 0;
             padding: 0;
@@ -22,125 +17,221 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        :root {
+            --primary: #5930c8;
+            --primary-dark: #4822b0;
+            --light: #f1edff;
+            --background: #fafafd;
+            --text: #171a58;
+            --muted: #8589a8;
+            --border: #e8eaf3;
+        }
+
         body {
-            background: #eef3ff;
-            color: #171a58;
+            background: var(--background);
+            color: var(--text);
             min-height: 100vh;
         }
 
-
-        /* =========================================
-           SIDEBAR
-        ========================================= */
+        /* MENU LATERAL - PADRÃO PERFIL.HTML */
 
         .sidebar {
+            width: 270px;
             position: fixed;
-            left: 0;
             top: 0;
-            width: 225px;
-            height: 100vh;
-            background: #ffffff;
-            border-right: 1px solid #e7e9f2;
-            padding: 25px 15px;
+            left: 0;
+            bottom: 0;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
             z-index: 1000;
+            min-height: 100vh;
         }
 
         .logo {
+            height: 92px;
+            min-height: 92px;
+            padding: 0 26px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 10px;
-            margin-bottom: 35px;
+            border-bottom: 1px solid #eeeef3;
         }
 
         .logo-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, #6030cf, #5520bc);
-            border-radius: 11px;
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            flex-shrink: 0;
+            color: #5b42aa;
         }
 
         .logo-icon i {
-            width: 21px;
-            height: 21px;
+            width: 42px;
+            height: 42px;
+            stroke-width: 2.5;
         }
 
-        .logo span {
-            font-size: 22px;
-            font-weight: 700;
-            color: #171a58;
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            margin-left: 9px;
+        }
+
+        .logo-text strong {
+            font-size: 27px;
+            line-height: 1;
+            color: #514088;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .logo-text span {
+            font-size: 7px;
+            line-height: 1.4;
+            color: #777687;
+            margin-top: 4px;
         }
 
         .menu {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 4px;
+            padding: 13px 11px;
         }
 
         .menu a {
-            text-decoration: none;
-            color: #70749a;
+            min-height: 50px;
             display: flex;
             align-items: center;
-            gap: 13px;
-            padding: 13px 14px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .menu a:hover {
-            background: #f1edff;
-            color: #6030cf;
-        }
-
-        .menu a.active {
-            background: linear-gradient(135deg, #6030cf, #5520bc);
-            color: white;
-            box-shadow: 0 6px 15px rgba(96, 48, 207, 0.22);
+            gap: 16px;
+            padding: 0 16px;
+            border-radius: 8px;
+            color: #656578;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            transition: .25s;
         }
 
         .menu a i {
-            width: 19px;
-            height: 19px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke-width: 2;
+            color: #737386;
         }
 
-        .alert-menu {
-            position: relative;
+        .menu a:hover {
+            background: #f5f2ff;
+            color: var(--primary);
         }
 
-        .alert-badge {
-            position: absolute;
-            right: 12px;
-            background: #ef476f;
-            color: white;
-            font-size: 10px;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
+        .menu a:hover i {
+            color: var(--primary);
+        }
+
+        .menu a.active {
+            color: #fff;
+            background: linear-gradient(135deg, #5124bd, #6d3bd5);
+            box-shadow: 0 5px 13px rgba(88, 47, 200, .16);
+        }
+
+        .menu a.active i {
+            color: #fff;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 19px 12px 21px;
+        }
+
+        .support-button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .support-box {
+            min-height: 78px;
+            background: #f6f3ff;
+            border-radius: 8px;
+            padding: 15px;
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 13px;
+            transition: .25s;
         }
 
+        .support-button:hover .support-box {
+            background: #eee9ff;
+            transform: translateY(-1px);
+        }
 
-        /* =========================================
-           TOPBAR
-        ========================================= */
+        .support-icon {
+            color: #674fc0;
+            flex-shrink: 0;
+        }
+
+        .support-icon i {
+            width: 28px;
+            height: 28px;
+            stroke-width: 2;
+        }
+
+        .support-text strong {
+            display: block;
+            font-size: 10px;
+            color: #5c596f;
+            margin-bottom: 5px;
+        }
+
+        .support-text span {
+            font-size: 9px;
+            color: #9998a8;
+        }
+
+        .logout-link {
+            height: 47px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 18px;
+            border-radius: 8px;
+            color: #656578;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .logout-link:hover {
+            background: #fff0f0;
+            color: #ce5050;
+        }
+
+        .logout-link i {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* CABEÇALHO */
 
         .topbar {
             position: fixed;
-            left: 225px;
-            right: 0;
             top: 0;
-            height: 70px;
-            background: #ffffff;
-            border-bottom: 1px solid #e7e9f2;
+            left: 270px;
+            right: 0;
+            height: 72px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -149,124 +240,57 @@
         }
 
         .breadcrumb {
-            font-size: 14px;
-            color: #8b8fab;
+            font-size: 13px;
+            color: var(--muted);
         }
 
         .breadcrumb strong {
-            color: #171a58;
-        }
-
-        .top-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .search {
-            width: 240px;
-            height: 38px;
-            background: #f5f6fb;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            gap: 8px;
-        }
-
-        .search i {
-            color: #8589a8;
-            width: 17px;
-            height: 17px;
-        }
-
-        .search input {
-            border: none;
-            outline: none;
-            background: transparent;
-            width: 100%;
-            color: #171a58;
-            font-size: 13px;
-        }
-
-        .notification {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f5f6fb;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .notification i {
-            width: 19px;
-            height: 19px;
-            color: #5f6389;
-        }
-
-        .notification-dot {
-            position: absolute;
-            right: 8px;
-            top: 7px;
-            width: 7px;
-            height: 7px;
-            background: #ef476f;
-            border-radius: 50%;
+            color: var(--text);
         }
 
         .profile {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
+            text-decoration: none;
+            min-width: 0;
         }
 
         .profile-avatar {
-            width: 38px;
-            height: 38px;
-            background: #ded6ff;
-            color: #6030cf;
+            width: 41px;
+            height: 41px;
             border-radius: 50%;
+            background: #ded6ff;
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
             font-size: 13px;
+            font-weight: 700;
+            overflow: hidden;
+            flex-shrink: 0;
         }
 
-        .profile-info {
-            display: flex;
-            flex-direction: column;
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .profile-info strong {
             font-size: 13px;
-            color: #171a58;
+            color: var(--text);
+            white-space: nowrap;
         }
 
-        .profile-info span {
-            font-size: 11px;
-            color: #898da9;
-            margin-top: 2px;
-        }
-
-
-        /* =========================================
-           MAIN
-        ========================================= */
+        /* CONTEÚDO */
 
         .main {
-            margin-left: 225px;
-            padding: 100px 30px 40px;
+            width: calc(100% - 270px);
+            margin-left: 270px;
+            padding: 105px 35px 40px;
             min-height: 100vh;
         }
-
-
-        /* =========================================
-           PAGE HEADER
-        ========================================= */
 
         .page-header {
             margin-bottom: 25px;
@@ -280,11 +304,11 @@
             text-decoration: none;
             font-size: 13px;
             margin-bottom: 15px;
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .back-link:hover {
-            color: #6030cf;
+            color: var(--primary);
         }
 
         .back-link i {
@@ -294,27 +318,24 @@
 
         .page-header h1 {
             font-size: 27px;
-            color: #171a58;
+            color: var(--text);
             margin-bottom: 7px;
         }
 
         .page-header p {
             font-size: 13px;
-            color: #8589a8;
+            color: var(--muted);
         }
 
-
-        /* =========================================
-           FORM CARD
-        ========================================= */
+        /* FORMULÁRIO */
 
         .form-card {
-            background: #ffffff;
-            border: 1px solid #e8eaf3;
+            background: #fff;
+            border: 1px solid var(--border);
             border-radius: 17px;
             padding: 30px;
             max-width: 850px;
-            box-shadow: 0 5px 20px rgba(50, 50, 90, 0.03);
+            box-shadow: 0 5px 20px rgba(50, 50, 90, .03);
         }
 
         .form-title {
@@ -328,8 +349,8 @@
             width: 43px;
             height: 43px;
             border-radius: 12px;
-            background: #f0ebff;
-            color: #6030cf;
+            background: var(--light);
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -342,19 +363,14 @@
 
         .form-title-text h2 {
             font-size: 17px;
-            color: #171a58;
+            color: var(--text);
             margin-bottom: 4px;
         }
 
         .form-title-text span {
             font-size: 12px;
-            color: #8589a8;
+            color: var(--muted);
         }
-
-
-        /* =========================================
-           FORM
-        ========================================= */
 
         .form-grid {
             display: grid;
@@ -390,26 +406,23 @@
             border-radius: 10px;
             padding: 0 13px;
             outline: none;
-            color: #171a58;
-            background: #ffffff;
+            color: var(--text);
+            background: #fff;
             font-size: 13px;
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .form-group input:focus,
         .form-group select:focus {
-            border-color: #6030cf;
-            box-shadow: 0 0 0 3px rgba(96, 48, 207, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(89, 48, 200, .08);
         }
 
         .form-group input::placeholder {
             color: #a2a5ba;
         }
 
-
-        /* =========================================
-           BUTTONS
-        ========================================= */
+        /* BOTÕES */
 
         .form-actions {
             display: flex;
@@ -433,11 +446,11 @@
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .cancel-button {
-            background: #ffffff;
+            background: #fff;
             border: 1px solid #dfe1eb;
             color: #686c8f;
         }
@@ -450,12 +463,12 @@
             border: none;
             background: linear-gradient(135deg, #6030cf, #5520bc);
             color: white;
-            box-shadow: 0 6px 15px rgba(96, 48, 207, 0.2);
+            box-shadow: 0 6px 15px rgba(96, 48, 207, .2);
         }
 
         .submit-button:hover {
             transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(96, 48, 207, 0.27);
+            box-shadow: 0 8px 18px rgba(96, 48, 207, .27);
         }
 
         .submit-button i,
@@ -464,10 +477,7 @@
             height: 16px;
         }
 
-
-        /* =========================================
-           MENSAGEM DE SUCESSO
-        ========================================= */
+        /* MENSAGEM DE SUCESSO */
 
         .success-message {
             display: none;
@@ -491,36 +501,73 @@
             height: 18px;
         }
 
+        /* MODAL DE SUPORTE */
 
-        /* =========================================
-           RESPONSIVIDADE
-        ========================================= */
-
-        @media (max-width: 950px) {
-
-            .sidebar {
-                width: 200px;
-            }
-
-            .topbar {
-                left: 200px;
-            }
-
-            .main {
-                margin-left: 200px;
-            }
-
-            .form-card {
-                max-width: 100%;
-            }
+        .support-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 15, 45, .45);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
+        .support-modal.show {
+            display: flex;
+        }
 
-        @media (max-width: 760px) {
+        .support-content {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .15);
+        }
 
+        .support-content h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .support-content p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #777b99;
+            margin-bottom: 15px;
+        }
+
+        .support-content a {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .close-support {
+            position: absolute;
+            right: 17px;
+            top: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777b99;
+        }
+
+        .close-support i {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* RESPONSIVIDADE - PADRÃO PERFIL.HTML */
+
+        @media (max-width: 750px) {
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                width: 72px;
             }
 
             .logo {
@@ -528,44 +575,66 @@
                 padding: 0;
             }
 
-            .logo span {
+            .logo-text,
+            .menu a span,
+            .support-box div,
+            .logout-link span {
                 display: none;
+            }
+
+            .menu {
+                padding: 12px 8px;
             }
 
             .menu a {
+                min-height: 46px;
                 justify-content: center;
-                padding: 13px 8px;
+                padding: 0;
             }
 
-            .menu a span {
-                display: none;
+            .sidebar-bottom {
+                padding: 19px 8px 21px;
             }
 
-            .alert-badge {
-                right: 3px;
-                top: 5px;
+            .support-button {
+                display: flex;
+                justify-content: center;
+            }
+
+            .support-box {
+                min-height: 46px;
+                padding: 0;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+
+            .support-icon {
+                display: flex;
+            }
+
+            .support-icon i {
+                width: 21px;
+                height: 21px;
+            }
+
+            .logout-link {
+                justify-content: center;
+                padding: 0;
             }
 
             .topbar {
-                left: 70px;
+                left: 72px;
                 padding: 0 15px;
             }
 
-            .breadcrumb {
-                display: none;
-            }
-
             .main {
-                margin-left: 70px;
-                padding: 90px 18px 30px;
+                width: calc(100% - 72px);
+                margin-left: 72px;
+                padding: 95px 18px 30px;
             }
 
             .profile-info {
                 display: none;
-            }
-
-            .search {
-                width: 180px;
             }
 
             .form-grid {
@@ -577,23 +646,13 @@
             }
         }
 
-
         @media (max-width: 480px) {
-
             .topbar {
                 height: 62px;
             }
 
             .main {
                 padding: 80px 12px 25px;
-            }
-
-            .top-actions {
-                gap: 8px;
-            }
-
-            .search {
-                width: 135px;
             }
 
             .page-header h1 {
@@ -621,70 +680,72 @@
     </style>
 </head>
 
-
 <body>
 
-    <!-- =========================================
-         SIDEBAR
-    ========================================= -->
+    <!-- MENU LATERAL -->
 
     <aside class="sidebar">
 
         <div class="logo">
-
             <div class="logo-icon">
-                <i data-lucide="heart-pulse"></i>
+                <i data-lucide="brain"></i>
             </div>
 
-            <span>EMPS</span>
-
+            <div class="logo-text">
+                <strong>EMPS</strong>
+                <span>Sistema de Monitoramento<br>e Prevenção de Crises Epilépticas</span>
+            </div>
         </div>
-
 
         <nav class="menu">
 
-            <a href="dashboard.html">
-                <i data-lucide="layout-dashboard"></i>
+            <a href="perfil.html">
+                <i data-lucide="house"></i>
                 <span>Dashboard</span>
             </a>
 
             <a href="ficha.html">
-                <i data-lucide="file-text"></i>
+                <i data-lucide="user-round"></i>
                 <span>Ficha de pacientes</span>
             </a>
 
-            <a href="paciente.html">
+            <a href="busca.html">
                 <i data-lucide="search"></i>
                 <span>Buscar paciente</span>
             </a>
 
             <a href="agenda.html" class="active">
-                <i data-lucide="calendar-days"></i>
+                <i data-lucide="calendar"></i>
                 <span>Agenda</span>
-            </a>
-
-            <a href="alertas.html" class="alert-menu">
-                <i data-lucide="bell"></i>
-                <span>Alertas</span>
-
-                <div class="alert-badge">
-                    3
-                </div>
-            </a>
-
-            <a href="login.html">
-                <i data-lucide="log-out"></i>
-                <span>Sair</span>
             </a>
 
         </nav>
 
+        <div class="sidebar-bottom">
+
+            <button type="button" class="support-button" id="openSupport">
+                <div class="support-box">
+                    <div class="support-icon">
+                        <i data-lucide="headset"></i>
+                    </div>
+
+                    <div class="support-text">
+                        <strong>Precisa de ajuda?</strong>
+                        <span>Acesse o suporte</span>
+                    </div>
+                </div>
+            </button>
+
+            <a href="login.html" class="logout-link">
+                <i data-lucide="log-out"></i>
+                <span>Sair</span>
+            </a>
+
+        </div>
+
     </aside>
 
-
-    <!-- =========================================
-         TOPBAR
-    ========================================= -->
+    <!-- CABEÇALHO -->
 
     <header class="topbar">
 
@@ -692,78 +753,30 @@
             EMPS / Agenda / <strong>Nova Consulta</strong>
         </div>
 
-
-        <div class="top-actions">
-
-            <div class="search">
-
-                <i data-lucide="search"></i>
-
-                <input
-                    type="text"
-                    placeholder="Buscar..."
-                >
-
+        <a href="editar.html" class="profile">
+            <div class="profile-avatar" id="professionalAvatar">
+                <img src="img/img03.jfif" alt="Foto do profissional">
             </div>
 
-
-            <div class="notification">
-
-                <i data-lucide="bell"></i>
-
-                <div class="notification-dot"></div>
-
+            <div class="profile-info">
+                <strong id="professionalName">Profissional</strong>
             </div>
-
-
-            <div class="profile">
-
-                <div class="profile-avatar">
-                    RO
-                </div>
-
-                <div class="profile-info">
-
-                    <strong>
-                        Dr. Rafael Oliveira
-                    </strong>
-
-                    <span>
-                        Neurologista
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
+        </a>
 
     </header>
 
-
-    <!-- =========================================
-         MAIN
-    ========================================= -->
+    <!-- CONTEÚDO PRINCIPAL -->
 
     <main class="main">
-
-
-        <!-- HEADER -->
 
         <div class="page-header">
 
             <a href="agenda.html" class="back-link">
-
                 <i data-lucide="arrow-left"></i>
-
                 Voltar para agenda
-
             </a>
 
-
-            <h1>
-                Nova Consulta
-            </h1>
+            <h1>Nova Consulta</h1>
 
             <p>
                 Preencha os dados abaixo para agendar uma nova consulta.
@@ -771,64 +784,33 @@
 
         </div>
 
-
-        <!-- =========================================
-             FORMULÁRIO
-        ========================================= -->
-
         <section class="form-card">
-
 
             <div class="form-title">
 
                 <div class="form-title-icon">
-
                     <i data-lucide="calendar-plus"></i>
-
                 </div>
 
-
                 <div class="form-title-text">
-
-                    <h2>
-                        Dados da consulta
-                    </h2>
-
+                    <h2>Dados da consulta</h2>
                     <span>
                         Informe os dados necessários para realizar o agendamento.
                     </span>
-
                 </div>
 
             </div>
 
-
-            <!-- MENSAGEM -->
-
-            <div
-                id="successMessage"
-                class="success-message"
-            >
-
+            <div id="successMessage" class="success-message">
                 <i data-lucide="check-circle"></i>
-
                 Consulta agendada com sucesso!
-
             </div>
-
-
-            <!-- FORM -->
 
             <form id="appointmentForm">
 
-
                 <div class="form-grid">
 
-
-                    <!-- PACIENTE -->
-
                     <div class="form-group full">
-
                         <label for="patientName">
                             Nome do Paciente
                             <span class="required">*</span>
@@ -840,113 +822,55 @@
                             placeholder="Digite o nome completo do paciente"
                             required
                         >
-
                     </div>
 
-
-                    <!-- DATA -->
-
                     <div class="form-group">
-
                         <label for="appointmentDate">
                             Data da Consulta
                             <span class="required">*</span>
                         </label>
 
-                        <input
-                            type="date"
-                            id="appointmentDate"
-                            required
-                        >
-
+                        <input type="date" id="appointmentDate" required>
                     </div>
 
-
-                    <!-- HORÁRIO -->
-
                     <div class="form-group">
-
                         <label for="appointmentTime">
                             Horário
                             <span class="required">*</span>
                         </label>
 
-                        <input
-                            type="time"
-                            id="appointmentTime"
-                            required
-                        >
-
+                        <input type="time" id="appointmentTime" required>
                     </div>
 
-
-                    <!-- TIPO -->
-
                     <div class="form-group full">
-
                         <label for="appointmentType">
                             Tipo de Atendimento
                             <span class="required">*</span>
                         </label>
 
-                        <select
-                            id="appointmentType"
-                            required
-                        >
-
-                            <option value="">
-                                Selecione o tipo de atendimento
-                            </option>
-
-                            <option value="Consulta">
-                                Consulta
-                            </option>
-
-                            <option value="Retorno">
-                                Retorno
-                            </option>
-
-                            <option value="Avaliação">
-                                Avaliação
-                            </option>
-
+                        <select id="appointmentType" required>
+                            <option value="">Selecione o tipo de atendimento</option>
+                            <option value="Consulta">Consulta</option>
+                            <option value="Retorno">Retorno</option>
+                            <option value="Avaliação">Avaliação</option>
                         </select>
-
                     </div>
 
-
                 </div>
-
-
-                <!-- BOTÕES -->
 
                 <div class="form-actions">
 
-                    <a
-                        href="agenda.html"
-                        class="cancel-button"
-                    >
-
+                    <a href="agenda.html" class="cancel-button">
                         <i data-lucide="x"></i>
-
                         Cancelar
-
                     </a>
 
-
-                    <button
-                        type="submit"
-                        class="submit-button"
-                    >
-
+                    <button type="submit" class="submit-button">
                         <i data-lucide="calendar-check"></i>
-
                         Agendar Consulta
-
                     </button>
 
                 </div>
-
 
             </form>
 
@@ -954,186 +878,163 @@
 
     </main>
 
+    <!-- MODAL DE SUPORTE -->
 
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================= -->
+    <div class="support-modal" id="supportModal">
+
+        <div class="support-content">
+
+            <button class="close-support" id="closeSupport" aria-label="Fechar">
+                <i data-lucide="x"></i>
+            </button>
+
+            <h2>Central de suporte</h2>
+
+            <p>
+                Precisa de ajuda com o EMPS? Nossa equipe está disponível
+                para receber dúvidas, sugestões e solicitações.
+            </p>
+
+            <a href="mailto:suporte@emps.com.br?subject=Suporte%20EMPS">
+                suporte@emps.com.br
+            </a>
+
+        </div>
+
+    </div>
 
     <script>
+        document.addEventListener('DOMContentLoaded', function () {
 
-        document.addEventListener(
-            'DOMContentLoaded',
-            function () {
+            lucide.createIcons();
 
-                lucide.createIcons();
+            /* DADOS DO PROFISSIONAL */
 
+            function gerarIniciais(nome) {
+                return nome
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(parte => parte.charAt(0))
+                    .join('')
+                    .toUpperCase();
+            }
 
-                /* =========================================
-                   FORMULÁRIO
-                ========================================= */
+            function carregarProfissional() {
+                let perfil = {};
 
-                const appointmentForm =
-                    document.getElementById(
-                        'appointmentForm'
-                    );
+                try {
+                    perfil = JSON.parse(
+                        localStorage.getItem('empsProfile')
+                    ) || {};
+                } catch (erro) {
+                    perfil = {};
+                }
 
+                const nome = perfil.name || 'Profissional';
+                const foto = perfil.photo || 'img/img03.jfif';
 
-                appointmentForm.addEventListener(
-                    'submit',
-                    function (event) {
+                document.getElementById('professionalName').textContent = nome;
 
-                        event.preventDefault();
+                const avatar = document.getElementById('professionalAvatar');
 
+                avatar.innerHTML = '';
 
-                        /* =========================================
-                           PEGAR DADOS DO FORMULÁRIO
-                        ========================================= */
+                if (foto) {
+                    const imagem = document.createElement('img');
 
-                        const paciente =
-                            document
-                                .getElementById(
-                                    'patientName'
-                                )
-                                .value
-                                .trim();
+                    imagem.src = foto;
+                    imagem.alt = 'Foto do profissional';
 
+                    imagem.onerror = function () {
+                        avatar.textContent = gerarIniciais(nome);
+                    };
 
-                        const data =
-                            document
-                                .getElementById(
-                                    'appointmentDate'
-                                )
-                                .value;
+                    avatar.appendChild(imagem);
+                } else {
+                    avatar.textContent = gerarIniciais(nome);
+                }
+            }
 
+            carregarProfissional();
 
-                        const horario =
-                            document
-                                .getElementById(
-                                    'appointmentTime'
-                                )
-                                .value;
+            /* MODAL DE SUPORTE */
 
+            const supportModal = document.getElementById('supportModal');
 
-                        const tipo =
-                            document
-                                .getElementById(
-                                    'appointmentType'
-                                )
-                                .value;
+            document.getElementById('openSupport').addEventListener('click', function () {
+                supportModal.classList.add('show');
+            });
 
+            document.getElementById('closeSupport').addEventListener('click', function () {
+                supportModal.classList.remove('show');
+            });
 
-                        /* =========================================
-                           VALIDAR DADOS
-                        ========================================= */
+            supportModal.addEventListener('click', function (event) {
+                if (event.target === supportModal) {
+                    supportModal.classList.remove('show');
+                }
+            });
 
-                        if (
-                            !paciente ||
-                            !data ||
-                            !horario ||
-                            !tipo
-                        ) {
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    supportModal.classList.remove('show');
+                }
+            });
 
-                            alert(
-                                'Preencha todos os campos obrigatórios.'
-                            );
+            /* AGENDAMENTO */
 
-                            return;
-                        }
+            const appointmentForm = document.getElementById('appointmentForm');
 
+            appointmentForm.addEventListener('submit', function (event) {
 
-                        /* =========================================
-                           CRIAR NOVA CONSULTA
-                        ========================================= */
+                event.preventDefault();
 
-                        const novaConsulta = {
+                const paciente = document.getElementById('patientName').value.trim();
+                const data = document.getElementById('appointmentDate').value;
+                const horario = document.getElementById('appointmentTime').value;
+                const tipo = document.getElementById('appointmentType').value;
 
-                            id:
-                                Date.now().toString(),
+                if (!paciente || !data || !horario || !tipo) {
+                    alert('Preencha todos os campos obrigatórios.');
+                    return;
+                }
 
-                            paciente:
-                                paciente,
+                const novaConsulta = {
+                    id: Date.now().toString(),
+                    paciente: paciente,
+                    data: data,
+                    horario: horario,
+                    tipo: tipo
+                };
 
-                            data:
-                                data,
+                let consultasSalvas = [];
 
-                            horario:
-                                horario,
+                try {
+                    consultasSalvas = JSON.parse(
+                        localStorage.getItem('empsConsultas')
+                    ) || [];
+                } catch (erro) {
+                    consultasSalvas = [];
+                }
 
-                            tipo:
-                                tipo
+                consultasSalvas.push(novaConsulta);
 
-                        };
-
-
-                        /* =========================================
-                           BUSCAR CONSULTAS EXISTENTES
-                        ========================================= */
-
-                        const consultasSalvas =
-                            JSON.parse(
-                                localStorage.getItem(
-                                    'empsConsultas'
-                                )
-                            ) || [];
-
-
-                        /* =========================================
-                           ADICIONAR NOVA CONSULTA
-                        ========================================= */
-
-                        consultasSalvas.push(
-                            novaConsulta
-                        );
-
-
-                        /* =========================================
-                           SALVAR NO LOCALSTORAGE
-                        ========================================= */
-
-                        localStorage.setItem(
-                            'empsConsultas',
-                            JSON.stringify(
-                                consultasSalvas
-                            )
-                        );
-
-
-                        /* =========================================
-                           MENSAGEM DE SUCESSO
-                        ========================================= */
-
-                        const successMessage =
-                            document.getElementById(
-                                'successMessage'
-                            );
-
-                        successMessage.classList.add(
-                            'show'
-                        );
-
-
-                        /* =========================================
-                           REDIRECIONAR PARA AGENDA
-                        ========================================= */
-
-                        setTimeout(
-                            function () {
-
-                                window.location.href =
-                                    'agenda.html';
-
-                            },
-                            700
-                        );
-
-                    }
+                localStorage.setItem(
+                    'empsConsultas',
+                    JSON.stringify(consultasSalvas)
                 );
 
-            }
-        );
+                document.getElementById('successMessage').classList.add('show');
 
+                setTimeout(function () {
+                    window.location.href = 'agenda.html';
+                }, 700);
+
+            });
+
+        });
     </script>
 
 </body>
-
 </html>

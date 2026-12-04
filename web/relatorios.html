@@ -1434,6 +1434,42 @@
             }
 
         }
+
+        .doctor {
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 5px 7px;
+            transition: background .2s ease;
+        }
+
+        .doctor:hover,
+        .doctor:focus-visible {
+            background: #f6f3ff;
+            outline: none;
+        }
+
+        .patient-details .detail span {
+            overflow-wrap: anywhere;
+        }
+
+        .patient-code .code-box {
+            width: 125px;
+        }
+
+        .patient-code .code-box span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 650px) {
+            .patient-name {
+                flex-wrap: wrap;
+            }
+            .patient-card {
+                padding: 20px;
+            }
+        }
     </style>
     <style>
         /* =========================================================
@@ -1915,7 +1951,7 @@
         <aside class="sidebar">
             <div class="sidebar-logo">
                 <div class="logo-icon">
-                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-solid fa-brain"></i>
                 </div>
                 <div class="logo-text">
                     <h1>EMPS</h1>
@@ -1950,115 +1986,43 @@
                         <span>Acesse o suporte</span>
                     </div>
                 </div>
-                <button class="logout">
+                <button class="logout" type="button" onclick="logout()">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span>Sair</span>
                 </button>
             </div>
         </aside>
-        <!-- =====================================================
-             CONTEÚDO
-        ====================================================== -->
         <div class="content">
-            <!-- HEADER -->
             <header class="header">
                 <div class="breadcrumb">
-                    <span>Ficha de pacientes</span>
+                    <span>Início</span>
                     <i class="fa-solid fa-chevron-right"></i>
-                    <strong>Maria Silva</strong>
+                    <strong>Ficha do paciente</strong>
                 </div>
                 <div class="header-right">
-                    <div class="search">
-                        <input placeholder="Buscar paciente..." type="text" />
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <div class="notification">
-                        <i class="fa-regular fa-bell"></i>
-                        <span>0</span>
-                    </div>
-                    <div class="doctor">
+                    <div class="doctor" role="button" tabindex="0" onclick="abrirEditarPerfil()"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirEditarPerfil();}">
                         <div class="doctor-info">
-                            <strong>Dr. Rafael Oliveira</strong>
-                            <span>Neurologista</span>
+                            <strong class="nomeUsuario">Carregando...</strong>
+                          
                         </div>
-                        <img alt="Médico" class="doctor-photo" src="img/img05.jfif" />
+                        <img class="doctor-photo" id="fotoUsuarioTopo" src="img/img03.jfif"
+                            alt="Foto do profissional">
                         <i class="fa-solid fa-chevron-down doctor-arrow"></i>
                     </div>
                 </div>
             </header>
-            <!-- MAIN -->
 
             <main>
                 <div class="page-title">
-                    <button class="back-button" onclick="window.location.href='ficha.html'">
+                    <button class="back-button" type="button" aria-label="Voltar">
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
-                    <h2>Relatório de Consultas</h2>
+                    <h2>Ficha do Paciente</h2>
                 </div>
-                
-                <!-- =================================================
-                     DADOS PRINCIPAIS DO PACIENTE
-                ================================================== -->
-                <section class="patient-card panel">
-                    <div class="patient-main">
-                        <div class="patient-avatar">
-                            MS
-                        </div>
-                        <div class="patient-data">
-                            <div class="patient-name">
-                                <h1>Maria Silva</h1>
-                                <span class="status-active">
-                                    Ativo
-                                </span>
-                            </div>
-                            <div class="patient-details">
-                                <div class="detail">
-                                    <i class="fa-regular fa-calendar"></i>
-                                    <span>22 anos (12/04/2002)</span>
-                                </div>
-                                <div class="detail">
-                                    <i class="fa-solid fa-venus"></i>
-                                    <span>Feminino</span>
-                                </div>
-                                <div class="detail">
-                                    <i class="fa-regular fa-address-card"></i>
-                                    <span>CPF: 123.456.789-10</span>
-                                </div>
-                                <div class="detail">
-                                    <i class="fa-solid fa-phone"></i>
-                                    <span>Telefone: (11) 98765-4321</span>
-                                </div>
-                                <div class="detail">
-                                    <i class="fa-regular fa-envelope"></i>
-                                    <span>E-mail: maria.silva@email.com</span>
-                                </div>
-                                <div class="detail">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    <span>Rua das Flores, 123 - São Paulo, SP - 01000-000</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="patient-code">
-                        <span class="code-label">
-                            Código do paciente
-                        </span>
-                        <div class="code-box">
-                            <span>PCT-0012</span>
-                            <button title="Copiar código">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                        </div>
-                        <div class="code-info">
-                            <small>Cadastrado em</small>
-                            <strong>10/02/2024</strong>
-                        </div>
-                        <div class="code-info">
-                            <small>Última consulta</small>
-                            <strong>09/05/2024</strong>
-                        </div>
-                    </div>
-                </section>
+
+               
+      
                 <!-- =================================================
                      ABAS
                 ================================================== -->
@@ -2393,6 +2357,19 @@
             </footer>
         </div>
     </div>
+    <div class="relatorio-modal" id="relatorioModal">
+        <div class="relatorio-modal-card">
+            <div class="relatorio-modal-header">
+                <h3>Relatório salvo</h3>
+                <button class="relatorio-modal-close" id="fecharRelatorioModal" type="button"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="relatorio-modal-body">
+                <div class="relatorio-modal-meta" id="relatorioModalMeta"></div>
+                <div class="relatorio-modal-observacao" id="relatorioModalObservacao"></div>
+            </div>
+        </div>
+    </div>
     <script>
 
         /* =========================================================
@@ -2401,7 +2378,79 @@
            futura troca pelo retorno do PHP/MySQL.
         ========================================================= */
 
-        const pacienteId = "PCT-0012";
+        let pacienteSelecionado = null;
+        try {
+            pacienteSelecionado = JSON.parse(localStorage.getItem("emps_paciente_selecionado") || "null");
+        } catch (error) {
+            pacienteSelecionado = null;
+        }
+
+        const pacienteId = pacienteSelecionado?.id_paciente
+            ?? pacienteSelecionado?.id
+            ?? pacienteSelecionado?.codigo
+            ?? null;
+
+        function preencherDadosPaciente() {
+            const paciente = pacienteSelecionado || {};
+            const nome = paciente.nome || paciente.nome_completo || "Paciente não selecionado";
+            const codigo = paciente.codigo || paciente.id_paciente || paciente.id || "—";
+            const campos = {
+                patientName: nome,
+                patientCode: codigo,
+                patientCpf: paciente.cpf || "CPF não informado",
+                patientPhone: paciente.telefone || paciente.celular || "Telefone não informado",
+                patientBirth: paciente.data_nascimento || paciente.nascimento || "Nascimento não informado",
+                patientDoctor: paciente.medico_responsavel || paciente.nome_medico || "Médico responsável não informado",
+                patientCreatedAt: paciente.data_cadastro || "Não informado",
+                patientLastAppointment: paciente.ultima_consulta || "Não informado"
+            };
+
+            Object.entries(campos).forEach(([id, valor]) => {
+                const elemento = document.getElementById(id);
+                if (elemento) elemento.textContent = valor;
+            });
+
+            const avatar = document.getElementById("patientAvatar");
+            if (avatar && nome !== "Paciente não selecionado") {
+                avatar.textContent = nome.trim().split(/\\s+/).slice(0, 2).map(parte => parte[0]).join("").toUpperCase();
+            }
+            const status = document.getElementById("patientStatus");
+            if (status) status.textContent = paciente.status || (pacienteSelecionado ? "Cadastro localizado" : "Aguardando seleção");
+        }
+
+        function aplicarDadosPerfil() {
+            let perfil = {};
+            try {
+                perfil = JSON.parse(localStorage.getItem("empsProfile") || "{}");
+            } catch (error) {
+                perfil = {};
+            }
+
+            document.querySelectorAll(".nomeUsuario").forEach(elemento => {
+                elemento.textContent = perfil.name || "Profissional";
+            });
+
+            const foto = perfil.photo || "img/img03.jfif";
+            document.querySelectorAll("#fotoUsuarioTopo, #fotoUsuario").forEach(imagem => {
+                imagem.src = foto;
+                imagem.onerror = () => { imagem.src = "img/img03.jfif"; };
+            });
+        }
+
+        function abrirEditarPerfil() {
+            const origem = window.location.pathname + window.location.search;
+            window.location.href = "editar.html?origem=" + encodeURIComponent(origem);
+        }
+
+        function logout() {
+            if (typeof window.logoutOriginal === "function") {
+                window.logoutOriginal();
+            } else {
+                localStorage.removeItem("token");
+                localStorage.removeItem("usuario");
+                window.location.href = "login.html";
+            }
+        }
 
         const dadosSinais = {
             frequenciaCardiaca: null,
@@ -2448,17 +2497,15 @@
         function getRelatoriosPaciente() {
             const relatorios = getLocalData("emps_relatorios", []);
 
-            return relatorios.filter(relatorio => {
-                return !relatorio.pacienteId || relatorio.pacienteId === pacienteId;
-            });
+            if (!pacienteId) return [];
+            return relatorios.filter(relatorio => String(relatorio.pacienteId || "") === String(pacienteId));
         }
 
         function getCrisesPaciente() {
             const crises = getLocalData("emps_crises", crisesIniciais);
 
-            return crises.filter(crise => {
-                return !crise.pacienteId || crise.pacienteId === pacienteId;
-            });
+            if (!pacienteId) return [];
+            return crises.filter(crise => String(crise.pacienteId || "") === String(pacienteId));
         }
 
 
@@ -2698,9 +2745,9 @@
         async function renderDocuments() {
             const container = document.getElementById("documentsList");
             const documentos = await getDocuments();
-            const documentosDoPaciente = documentos.filter(documento => {
-                return !documento.pacienteId || documento.pacienteId === pacienteId;
-            });
+            const documentosDoPaciente = pacienteId
+                ? documentos.filter(documento => String(documento.pacienteId || "") === String(pacienteId))
+                : [];
 
             if (!documentosDoPaciente.length) {
                 container.innerHTML = `
@@ -2844,7 +2891,7 @@
 
         const copyButton = document.querySelector(".code-box button");
 
-        copyButton.addEventListener("click", async () => {
+        copyButton?.addEventListener("click", async () => {
             try {
                 await navigator.clipboard.writeText(pacienteId);
             } catch (error) {
@@ -2871,7 +2918,7 @@
            BOTÃO VOLTAR
         ========================================================= */
 
-        document.querySelector(".back-button").addEventListener("click", () => {
+        document.querySelector(".back-button")?.addEventListener("click", () => {
             window.history.back();
         });
 
@@ -3084,6 +3131,8 @@
            INICIALIZAÇÃO
         ========================================================= */
 
+        aplicarDadosPerfil();
+        preencherDadosPaciente();
         renderSignals();
         renderCrises();
         renderConsultas();
@@ -3091,19 +3140,6 @@
         mostrarAba("relatorios");
 
     </script>
-    <div class="relatorio-modal" id="relatorioModal">
-        <div class="relatorio-modal-card">
-            <div class="relatorio-modal-header">
-                <h3>Relatório salvo</h3>
-                <button class="relatorio-modal-close" id="fecharRelatorioModal" type="button"><i
-                        class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="relatorio-modal-body">
-                <div class="relatorio-modal-meta" id="relatorioModalMeta"></div>
-                <div class="relatorio-modal-observacao" id="relatorioModalObservacao"></div>
-            </div>
-        </div>
-    </div>
 </body>
 
 </html>

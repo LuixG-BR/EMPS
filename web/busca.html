@@ -7,27 +7,25 @@
 
     <title>EMPS - Buscar Paciente</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: #eef3ff;
-            color: #171a58;
+            background: #fafafd;
+            color: #29293d;
             overflow-x: hidden;
         }
-
-        /* =========================
-           ESTRUTURA
-        ========================= */
 
         .app {
             min-height: 100vh;
@@ -38,152 +36,138 @@
         .main-area {
             display: flex;
             flex: 1;
-            min-height: calc(100vh - 58px);
+            min-height: calc(100vh - 65px);
+            margin-left: 270px;
         }
 
-        /* =========================
-           MENU LATERAL
-        ========================= */
+        /* MENU LATERAL */
 
         .sidebar {
-            width: 205px;
-            min-width: 205px;
-            background: #ffffff;
-            border-right: 1px solid #edf0f8;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 10;
+            width: 270px;
+            min-height: 100vh;
+            background: #fff;
+            border-right: 1px solid #e9e8f0;
             display: flex;
             flex-direction: column;
-            padding: 19px 14px;
         }
 
-        /* LOGO */
-
         .logo {
+            height: 92px;
+            min-height: 92px;
+            padding: 0 26px;
             display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            padding: 0 8px;
-            margin-bottom: 35px;
+            align-items: center;
+            border-bottom: 1px solid #f0eff5;
         }
 
         .logo-icon {
-            width: 34px;
-            height: 34px;
-            color: #6134d8;
+            width: 42px;
+            height: 42px;
+            color: #5b42aa;
+            font-size: 35px;
             flex-shrink: 0;
         }
 
         .logo-text {
             display: flex;
             flex-direction: column;
+            margin-left: 9px;
         }
 
         .logo-text strong {
-            color: #5b2bc7;
-            font-size: 22px;
-            line-height: 21px;
-            font-weight: 700;
+            color: #514088;
+            font-size: 27px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -.8px;
         }
 
         .logo-text span {
-            color: #22255c;
-            font-size: 6.5px;
-            line-height: 8px;
-            margin-top: 4px;
-            max-width: 110px;
+            color: #777687;
+            font-size: 7px;
+            line-height: 1.4;
+            margin-top: 3px;
+            max-width: 160px;
         }
-
-        /* MENU */
 
         .menu {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
+            padding: 13px 11px;
         }
 
         .menu-item {
-            min-height: 38px;
+            min-height: 50px;
+            padding: 0 16px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 0 10px;
+            gap: 16px;
             border-radius: 8px;
-            color: #25265f;
+            color: #656578;
             text-decoration: none;
-            font-size: 11px;
+            font-size: 13px;
+            font-weight: 500;
             transition: .25s;
         }
 
-        .menu-item svg,
         .menu-item > i {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
             font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
         .menu-item:hover {
-            background: #f2edff;
-            color: #5b2bd0;
+            background: #f5f2ff;
+            color: #5930c8;
         }
-
-        /*
-           BUSCAR PACIENTE É O ITEM ATIVO
-        */
 
         .menu-item.active {
-            color: white;
-            background: linear-gradient(
-                135deg,
-                #6030cf,
-                #5520bc
-            );
-            box-shadow: 0 5px 12px rgba(91, 43, 207, .18);
+            color: #fff;
+            background: linear-gradient(135deg, #5124bd, #6d3bd5);
+            box-shadow: 0 5px 13px rgba(88, 47, 200, .16);
         }
 
-        .menu-item.active svg,
         .menu-item.active > i {
-            stroke: white;
-            color: white;
+            color: #fff;
         }
 
-        .menu-item .notification {
-            margin-left: auto;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #5d2bc9;
-            color: white;
-            font-size: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .menu-item.active .notification {
-            background: white;
-            color: #5d2bc9;
-        }
-
-        /* PARTE INFERIOR DA SIDEBAR */
+        /* SUPORTE NO MENU */
 
         .sidebar-bottom {
             margin-top: auto;
+            padding: 19px 12px 21px;
         }
 
         .help-box {
-            background: #f4efff;
+            min-height: 78px;
+            background: #f6f3ff;
             border-radius: 8px;
-            padding: 12px 9px;
+            padding: 15px;
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin-bottom: 11px;
+            gap: 13px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .help-box:hover {
+            background: #eee8ff;
         }
 
         .help-icon {
-            color: #6230d1;
-            width: 20px;
-            height: 20px;
+            color: #674fc0;
+            font-size: 28px;
             flex-shrink: 0;
         }
 
@@ -193,26 +177,34 @@
 
         .help-text strong {
             display: block;
-            color: #5b2ac8;
-            font-size: 8px;
-            margin-bottom: 3px;
+            color: #514088;
+            font-size: 10px;
+            margin-bottom: 4px;
         }
 
         .help-text span {
             display: block;
-            color: #37386a;
-            font-size: 7px;
-            line-height: 10px;
+            color: #777687;
+            font-size: 9px;
+            line-height: 1.4;
         }
 
         .help-arrow {
-            color: #5b2bc9;
-            font-size: 17px;
+            color: #674fc0;
+            font-size: 20px;
         }
 
-        /* =========================
-           ÁREA DIREITA
-        ========================= */
+        .sidebar-bottom .menu-item {
+            width: 100%;
+            min-height: 47px;
+        }
+
+        .sidebar-bottom .menu-item:hover {
+            background: #fff0f0;
+            color: #ce5050;
+        }
+
+        /* ÁREA PRINCIPAL */
 
         .content-area {
             flex: 1;
@@ -221,18 +213,17 @@
             min-width: 0;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
+        /* CABEÇALHO */
 
         .topbar {
-            height: 58px;
-            min-height: 58px;
-            background: #ffffff;
-            border-bottom: 1px solid #edf0f7;
+            height: 72px;
+            min-height: 72px;
+            background: #fff;
+            border-bottom: 1px solid #e9e8f0;
             display: flex;
             align-items: center;
-            padding: 0 20px 0 30px;
+            justify-content: space-between;
+            padding: 0 30px;
             gap: 20px;
         }
 
@@ -240,160 +231,77 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            font-size: 10px;
-            color: #52557b;
+            font-size: 11px;
+            color: #777687;
             flex: 1;
         }
 
         .breadcrumb span:last-child {
-            color: #5130bf;
-            font-weight: bold;
+            color: #5930c8;
+            font-weight: 600;
         }
 
         .breadcrumb-arrow {
             color: #a3a5b9;
         }
 
-        /* BUSCA DO HEADER */
+        /* PERFIL DO PROFISSIONAL */
 
-        .top-search {
-            width: 190px;
-            height: 33px;
-            border: 1px solid #e1e3ef;
-            border-radius: 7px;
+        .doctor-mini {
             display: flex;
             align-items: center;
-            padding: 0 10px;
-            gap: 7px;
-        }
-
-        .top-search input {
-            width: 100%;
-            border: none;
-            outline: none;
-            font-size: 10px;
-            color: #444;
-            background: transparent;
-        }
-
-        .top-search input::placeholder {
-            color: #8588a5;
-        }
-
-        .top-search svg {
-            width: 15px;
-            height: 15px;
-            color: #646b99;
+            gap: 10px;
+            cursor: pointer;
             flex-shrink: 0;
+            text-decoration: none;
+            transition: .2s;
         }
 
-        /* NOTIFICAÇÕES */
+        .doctor-mini:hover {
+            opacity: .8;
+        }
 
-        .notification-area {
-            position: relative;
-            width: 27px;
-            height: 30px;
+        .doctor-mini-info {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
         }
 
-        .notification-area svg {
-            width: 18px;
-            height: 18px;
-            color: #353866;
-        }
-
-        .notification-number {
-            position: absolute;
-            top: 1px;
-            right: 0;
-            background: #5b2bc9;
-            color: white;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 7px;
-        }
-
-        /* PERFIL */
-
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding-left: 3px;
-            flex-shrink: 0;
-        }
-
-        .profile-info {
-            text-align: right;
-        }
-
-        .profile-info strong {
-            display: block;
+        .doctor-mini-info span {
+            color: #777687;
             font-size: 9px;
+        }
+
+        .doctor-mini-info strong {
             color: #26274e;
+            font-size: 10px;
+            font-weight: 700;
         }
 
-        .profile-info span {
-            display: block;
-            font-size: 8px;
-            color: #5b31c9;
-            margin-top: 2px;
-        }
-
-        .profile-photo {
-            width: 32px;
-            height: 32px;
+        .doctor-mini img {
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ddd, #aaa);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            color: white;
+            object-fit: cover;
+            border: 1px solid #e9e8f0;
         }
 
-        .profile-photo svg {
-            width: 19px;
-            height: 19px;
-        }
-
-        .profile-arrow {
-            width: 14px;
-            height: 14px;
+        .doctor-mini i {
             color: #59608d;
+            font-size: 12px;
         }
 
-        /* =========================
-           CONTEÚDO PRINCIPAL
-        ========================= */
+        /* CONTEÚDO */
 
         .main-content {
             flex: 1;
             position: relative;
             overflow: hidden;
-
             background:
-                radial-gradient(
-                    circle at 15% 15%,
-                    rgba(255,255,255,.8),
-                    transparent 25%
-                ),
-                linear-gradient(
-                    115deg,
-                    #f1efff 0%,
-                    #eef2ff 47%,
-                    #e6f0ff 100%
-                );
+                radial-gradient(circle at 15% 15%, rgba(255,255,255,.8), transparent 25%),
+                linear-gradient(115deg, #f1efff 0%, #eef2ff 47%, #e6f0ff 100%);
         }
-
-        /* PONTINHOS DECORATIVOS */
 
         .dots {
             position: absolute;
@@ -402,16 +310,9 @@
             width: 85px;
             height: 65px;
             opacity: .35;
-
-            background-image: radial-gradient(
-                #ffffff 1px,
-                transparent 1px
-            );
-
+            background-image: radial-gradient(#fff 1px, transparent 1px);
             background-size: 8px 8px;
         }
-
-        /* LINHA DE ECG */
 
         .ecg {
             position: absolute;
@@ -428,26 +329,20 @@
             height: 100%;
         }
 
-        /* =========================
-           CONTEÚDO INTERNO
-        ========================= */
-
         .page-content {
             position: relative;
             z-index: 2;
             width: 100%;
             height: 100%;
             min-height: 560px;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             padding: 42px clamp(35px, 6vw, 100px);
             gap: clamp(35px, 6vw, 100px);
         }
 
-        /* TEXTO ESQUERDO */
+        /* TEXTO */
 
         .intro {
             width: 45%;
@@ -501,19 +396,11 @@
             width: 39px;
             height: 39px;
             border-radius: 10px;
-
-            background: linear-gradient(
-                145deg,
-                #e5dcff,
-                #f0edff
-            );
-
+            background: linear-gradient(145deg, #e5dcff, #f0edff);
             color: #6333d3;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
         }
 
@@ -537,43 +424,29 @@
             max-width: 250px;
         }
 
-        /* =========================
-           CARD
-        ========================= */
+        /* CARD DE BUSCA */
 
         .card {
             width: clamp(370px, 31vw, 470px);
             min-width: 360px;
-
             background: rgba(255,255,255,.97);
-
             border-radius: 17px;
-
             padding: 32px;
-
-            box-shadow:
-                0 12px 35px rgba(52, 70, 130, .10);
-
+            box-shadow: 0 12px 35px rgba(52, 70, 130, .10);
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* ÍCONE DO CARD */
-
         .card-icon {
             width: 78px;
             height: 78px;
             border-radius: 50%;
-
             background: #f5f0ff;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             color: #6131d3;
-
             margin-bottom: 15px;
         }
 
@@ -610,8 +483,6 @@
             margin-bottom: 17px;
         }
 
-        /* FORM */
-
         form {
             width: 100%;
         }
@@ -619,22 +490,17 @@
         .input-wrapper {
             width: 100%;
             height: 52px;
-
             border: 1.5px solid #6835dc;
             border-radius: 8px;
-
             display: flex;
             align-items: center;
-
             padding: 0 14px;
             gap: 10px;
-
             transition: .25s;
         }
 
         .input-wrapper:focus-within {
-            box-shadow:
-                0 0 0 3px rgba(99, 49, 211, .10);
+            box-shadow: 0 0 0 3px rgba(99, 49, 211, .10);
         }
 
         .input-wrapper svg {
@@ -647,13 +513,10 @@
         .input-box {
             width: 100%;
             height: 100%;
-
             border: none;
             outline: none;
-
             font-size: 13px;
             color: #333;
-
             background: transparent;
         }
 
@@ -661,39 +524,22 @@
             color: #b0b2c3;
         }
 
-        /* BOTÃO */
-
         .start-btn {
             width: 100%;
             height: 50px;
-
             margin-top: 22px;
-
             border: none;
             border-radius: 8px;
-
-            background: linear-gradient(
-                90deg,
-                #6330d7,
-                #497ef0
-            );
-
+            background: linear-gradient(90deg, #6330d7, #497ef0);
             color: white;
-
             font-size: 13px;
             font-weight: bold;
-
             cursor: pointer;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 14px;
-
-            box-shadow:
-                0 6px 14px rgba(82, 52, 211, .20);
-
+            box-shadow: 0 6px 14px rgba(82, 52, 211, .20);
             transition: .25s;
         }
 
@@ -705,9 +551,7 @@
 
         .start-btn:hover {
             transform: translateY(-2px);
-
-            box-shadow:
-                0 8px 18px rgba(82, 52, 211, .28);
+            box-shadow: 0 8px 18px rgba(82, 52, 211, .28);
         }
 
         .start-btn:hover svg {
@@ -718,32 +562,22 @@
             transform: scale(.98);
         }
 
-        /* SEGURANÇA */
-
         .security {
             width: 100%;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 8px;
-
             color: #696c88;
-
             font-size: 9px;
-
             margin-top: 21px;
         }
 
         .security::before,
         .security::after {
             content: "";
-
             height: 1px;
-
             background: #ececf3;
-
             flex: 1;
         }
 
@@ -753,22 +587,17 @@
             color: #5c5f85;
         }
 
-        /* =========================
-           RODAPÉ
-        ========================= */
+        /* RODAPÉ */
 
         .footer {
             height: 65px;
             min-height: 65px;
-
-            background: white;
-
+            margin-left: 270px;
+            background: #fff;
             border-top: 1px solid #edf0f7;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             padding: 0 35px;
         }
 
@@ -801,11 +630,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-
             gap: 7px;
-
             color: #666a88;
-
             font-size: 9px;
         }
 
@@ -824,166 +650,197 @@
             width: 150px;
         }
 
+        /* MODAL DE SUPORTE */
 
-        /* =========================================================
-           TELAS MUITO GRANDES
-        ========================================================= */
+        .support-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(25, 20, 48, .48);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(3px);
+        }
 
-        @media (min-width: 1500px) {
+        .support-overlay.active {
+            display: flex;
+        }
 
-            .sidebar {
-                width: 255px;
-                min-width: 255px;
-                padding: 22px 18px;
+        .support-modal {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 18px 55px rgba(25, 20, 48, .22);
+            animation: supportOpen .25s ease;
+        }
+
+        @keyframes supportOpen {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
             }
-
-            .logo {
-                margin-bottom: 42px;
-            }
-
-            .logo-icon {
-                width: 40px;
-                height: 40px;
-            }
-
-            .logo-text strong {
-                font-size: 26px;
-                line-height: 24px;
-            }
-
-            .logo-text span {
-                font-size: 7.5px;
-                line-height: 10px;
-                max-width: 135px;
-            }
-
-            .menu {
-                gap: 6px;
-            }
-
-            .menu-item {
-                min-height: 45px;
-                padding: 0 13px;
-                gap: 14px;
-                font-size: 12px;
-            }
-
-            .menu-item svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .menu-item .notification {
-                width: 20px;
-                height: 20px;
-                font-size: 9px;
-            }
-
-            .topbar {
-                height: 70px;
-                min-height: 70px;
-                padding: 0 35px;
-            }
-
-            .breadcrumb {
-                font-size: 11px;
-            }
-
-            .top-search {
-                width: 235px;
-                height: 38px;
-            }
-
-            .top-search input {
-                font-size: 11px;
-            }
-
-            .notification-area svg {
-                width: 21px;
-                height: 21px;
-            }
-
-            .profile-photo {
-                width: 38px;
-                height: 38px;
-            }
-
-            .profile-info strong {
-                font-size: 10px;
-            }
-
-            .profile-info span {
-                font-size: 9px;
-            }
-
-            .page-content {
-                padding-left: clamp(50px, 8vw, 150px);
-                padding-right: clamp(50px, 8vw, 150px);
-            }
-
-            .intro h1 {
-                font-size: clamp(34px, 2.3vw, 45px);
-            }
-
-            .intro p {
-                font-size: 13px;
-                max-width: 520px;
-            }
-
-            .card {
-                width: 480px;
-                min-width: 420px;
-                padding: 36px;
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
+        .support-close {
+            position: absolute;
+            top: 15px;
+            right: 17px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #f3f0fb;
+            color: #6040b0;
+            font-size: 24px;
+            cursor: pointer;
+        }
 
-        /* =========================================================
-           NOTEBOOK
-        ========================================================= */
+        .support-header {
+            text-align: center;
+            padding: 5px 15px 22px;
+        }
+
+        .support-header-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #f1ebff;
+            color: #6031c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .support-header h2 {
+            color: #282052;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .support-header p {
+            color: #777687;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .faq-item {
+            border: 1px solid #ece8f5;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: none;
+            background: #fff;
+            color: #393254;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .faq-question:hover {
+            background: #faf8ff;
+        }
+
+        .faq-question i {
+            color: #6946c3;
+            font-size: 11px;
+            transition: transform .2s;
+        }
+
+        .faq-item.open .faq-question {
+            color: #6031c8;
+            background: #faf8ff;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 14px 14px;
+            color: #68657b;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .support-contact {
+            margin-top: 22px;
+            padding: 17px;
+            border-radius: 9px;
+            background: #f7f4ff;
+            text-align: center;
+        }
+
+        .support-contact strong {
+            display: block;
+            color: #39305f;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .support-contact p {
+            color: #777687;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 13px;
+        }
+
+        .support-email {
+            min-height: 38px;
+            padding: 0 15px;
+            border-radius: 7px;
+            background: #6031c8;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .support-email:hover {
+            background: #4822a9;
+        }
+
+        /* NOTEBOOK */
 
         @media (min-width: 761px) and (max-width: 1200px) {
-
-            .sidebar {
-                width: 190px;
-                min-width: 190px;
-                padding: 17px 12px;
-            }
-
-            .logo {
-                margin-bottom: 30px;
-            }
-
-            .logo-icon {
-                width: 31px;
-                height: 31px;
-            }
-
-            .logo-text strong {
-                font-size: 20px;
-            }
-
-            .logo-text span {
-                font-size: 6px;
-                line-height: 7px;
-            }
-
-            .menu {
-                gap: 4px;
-            }
-
-            .menu-item {
-                min-height: 35px;
-                gap: 10px;
-                padding: 0 8px;
-                font-size: 10px;
-            }
-
-            .menu-item svg {
-                width: 16px;
-                height: 16px;
-            }
-
             .topbar {
                 height: 54px;
                 min-height: 54px;
@@ -995,21 +852,15 @@
                 font-size: 8px;
             }
 
-            .top-search {
-                width: 165px;
-                height: 30px;
-            }
-
-            .top-search input {
-                font-size: 9px;
-            }
-
-            .profile-info strong,
-            .profile-info span {
+            .doctor-mini-info span {
                 font-size: 7px;
             }
 
-            .profile-photo {
+            .doctor-mini-info strong {
+                font-size: 8px;
+            }
+
+            .doctor-mini img {
                 width: 29px;
                 height: 29px;
             }
@@ -1104,102 +955,74 @@
             }
         }
 
+        /* MENU REDUZIDO E CELULARES */
 
-        /* =========================================================
-           TABLET / CELULAR
-        ========================================================= */
-
-        @media (max-width: 760px) {
-
-            .main-area {
-                flex-direction: column;
-                min-height: auto;
-            }
-
-            /* MENU */
-
+        @media (max-width: 750px) {
             .sidebar {
-                width: 100%;
-                min-width: 100%;
-                height: auto;
-
-                padding: 10px 12px;
-
-                border-right: none;
-                border-bottom: 1px solid #edf0f8;
+                width: 72px;
+                padding: 0;
             }
 
             .logo {
-                align-items: center;
-                padding: 0 5px;
-                margin-bottom: 10px;
+                height: 92px;
+                min-height: 92px;
+                padding: 0;
+                justify-content: center;
             }
 
             .logo-icon {
-                width: 31px;
-                height: 31px;
+                width: 35px;
+                height: 35px;
+                font-size: 30px;
             }
 
-            .logo-text strong {
-                font-size: 20px;
-                line-height: 19px;
-            }
-
-            .logo-text span {
-                font-size: 5.8px;
-                line-height: 7px;
-            }
-
-            .menu {
-                flex-direction: row;
-                gap: 6px;
-
-                overflow-x: auto;
-
-                padding-bottom: 4px;
-
-                scrollbar-width: thin;
-            }
-
-            .menu-item {
-                min-width: max-content;
-                flex-shrink: 0;
-
-                height: 37px;
-                min-height: 37px;
-
-                padding: 0 10px;
-
-                gap: 8px;
-
-                border-radius: 8px;
-
-                font-size: 9px;
-            }
-
-            .menu-item svg {
-                width: 15px;
-                height: 15px;
-            }
-
-            .menu-item .notification {
-                width: 15px;
-                height: 15px;
-                font-size: 7px;
-            }
-
-            .sidebar-bottom {
+            .logo-text,
+            .menu-item span,
+            .help-text,
+            .help-arrow {
                 display: none;
             }
 
-            /* HEADER */
+            .menu {
+                padding: 12px 8px;
+            }
+
+            .menu-item {
+                min-height: 46px;
+                padding: 0;
+                justify-content: center;
+                gap: 0;
+            }
+
+            .menu-item > i {
+                width: auto;
+                font-size: 18px;
+            }
+
+            .sidebar-bottom {
+                padding: 12px 8px 18px;
+            }
+
+            .help-box {
+                min-height: 46px;
+                padding: 0;
+                justify-content: center;
+                margin-bottom: 12px;
+            }
+
+            .help-icon {
+                font-size: 20px;
+            }
+
+            .main-area,
+            .footer {
+                margin-left: 72px;
+            }
 
             .topbar {
                 height: 52px;
                 min-height: 52px;
-
                 padding: 0 12px;
-
                 gap: 10px;
             }
 
@@ -1207,47 +1030,22 @@
                 display: none;
             }
 
-            .top-search {
-                flex: 1;
-                width: auto;
-                height: 31px;
-                margin-left: 0;
+            .doctor-mini-info span {
+                font-size: 7px;
             }
 
-            .top-search input {
-                font-size: 9px;
+            .doctor-mini-info strong {
+                font-size: 8px;
             }
 
-            .notification-area {
-                width: 25px;
-            }
-
-            .notification-area svg {
-                width: 17px;
-                height: 17px;
-            }
-
-            .notification-number {
-                width: 13px;
-                height: 13px;
-                font-size: 6px;
-            }
-
-            .profile-info {
-                display: none;
-            }
-
-            .profile-photo {
+            .doctor-mini img {
                 width: 29px;
                 height: 29px;
             }
 
-            .profile-arrow {
-                width: 12px;
-                height: 12px;
+            .doctor-mini i {
+                font-size: 10px;
             }
-
-            /* CONTEÚDO */
 
             .main-content {
                 min-height: calc(100vh - 52px);
@@ -1273,16 +1071,11 @@
                 height: auto;
                 min-height: 100%;
                 flex-direction: column;
-
                 justify-content: center;
                 align-items: center;
-
                 padding: 35px 18px 45px;
-
                 gap: 28px;
             }
-
-            /* INTRO */
 
             .intro {
                 width: 100%;
@@ -1310,7 +1103,6 @@
             .intro p {
                 max-width: 500px;
                 margin: 0 auto;
-
                 font-size: 10px;
                 line-height: 1.55;
             }
@@ -1319,15 +1111,11 @@
                 display: none;
             }
 
-            /* CARD */
-
             .card {
                 width: 100%;
                 max-width: 420px;
                 min-width: 0;
-
                 padding: clamp(22px, 6vw, 30px);
-
                 border-radius: 15px;
             }
 
@@ -1383,8 +1171,6 @@
                 height: 12px;
             }
 
-            /* FOOTER */
-
             .footer {
                 height: auto;
                 min-height: 55px;
@@ -1412,79 +1198,28 @@
             .footer-right {
                 display: none;
             }
+
+            .support-modal {
+                padding: 25px 18px;
+            }
         }
 
-
-        /* =========================================================
-           CELULARES PEQUENOS
-        ========================================================= */
-
         @media (max-width: 480px) {
-
-            .sidebar {
-                padding: 8px 9px;
-            }
-
-            .logo {
-                margin-bottom: 8px;
-            }
-
-            .logo-icon {
-                width: 28px;
-                height: 28px;
-            }
-
-            .logo-text strong {
-                font-size: 18px;
-            }
-
-            .logo-text span {
-                font-size: 5px;
-                line-height: 6px;
-            }
-
-            .menu {
-                gap: 5px;
-            }
-
-            .menu-item {
-                height: 35px;
-                min-height: 35px;
-                padding: 0 8px;
-                font-size: 8.5px;
-            }
-
-            .menu-item svg {
-                width: 14px;
-                height: 14px;
-            }
-
             .topbar {
                 height: 49px;
                 min-height: 49px;
                 padding: 0 9px;
             }
 
-            .top-search {
-                height: 29px;
-            }
-
-            .top-search input {
-                font-size: 8px;
-            }
-
-            .notification-area svg {
-                width: 16px;
-                height: 16px;
-            }
-
-            .notification-number {
-                width: 12px;
-                height: 12px;
+            .doctor-mini-info span {
                 font-size: 6px;
             }
 
-            .profile-photo {
+            .doctor-mini-info strong {
+                font-size: 7px;
+            }
+
+            .doctor-mini img {
                 width: 26px;
                 height: 26px;
             }
@@ -1575,21 +1310,7 @@
             }
         }
 
-
-        /* =========================================================
-           CELULAR MUITO PEQUENO
-        ========================================================= */
-
         @media (max-width: 360px) {
-
-            .menu-item {
-                padding: 0 7px;
-            }
-
-            .menu-item span {
-                font-size: 8px;
-            }
-
             .intro h1 {
                 font-size: 22px;
             }
@@ -1613,8 +1334,15 @@
             .security {
                 font-size: 6.5px;
             }
-        }
 
+            .support-header h2 {
+                font-size: 17px;
+            }
+
+            .faq-question {
+                font-size: 10px;
+            }
+        }
     </style>
 </head>
 
@@ -1624,44 +1352,21 @@
 
     <div class="main-area">
 
-        <!-- =========================
-             MENU LATERAL
-        ========================== -->
+        <!-- MENU LATERAL -->
 
         <aside class="sidebar">
 
             <div class="logo">
-
-                <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
-
-                    <path
-                        d="M2 18h8l3-7 5 16 5-11 3 5h12"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"/>
-
-                    <path
-                        d="M20 36C10 29 4 23 4 15C4 9 8 5 14 5c3 0 5 2 6 4 1-2 3-4 6-4 6 0 10 4 10 10"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"/>
-
-                </svg>
+                <i class="fa-solid fa-brain logo-icon"></i>
 
                 <div class="logo-text">
-
                     <strong>EMPS</strong>
-
                     <span>
                         Sistema de Monitoramento<br>
                         e Prevenção de Crises Epilépticas
                     </span>
-
                 </div>
-
             </div>
-
 
             <nav class="menu">
 
@@ -1675,7 +1380,7 @@
                     <span>Ficha de pacientes</span>
                 </a>
 
-                <a href="buscar.html" class="menu-item active">
+                <a href="busca.html" class="menu-item active">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <span>Buscar paciente</span>
                 </a>
@@ -1685,142 +1390,65 @@
                     <span>Agenda</span>
                 </a>
 
-
             </nav>
-
 
             <div class="sidebar-bottom">
 
-                <div class="help-box">
+                <div class="help-box" onclick="openSupport()" role="button" tabindex="0"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' ') openSupport()">
 
                     <i class="fa-solid fa-headset help-icon"></i>
 
                     <div class="help-text">
-
                         <strong>Precisa de ajuda?</strong>
-
                         <span>Acesse o suporte</span>
-
                     </div>
 
                     <span class="help-arrow">›</span>
 
                 </div>
 
-
                 <a href="login.html" class="menu-item">
-
-                    <svg viewBox="0 0 24 24" fill="none">
-
-                        <path d="M10 17l5-5-5-5"/>
-
-                        <path d="M15 12H3"/>
-
-                        <path d="M20 4v16"/>
-
-                    </svg>
-
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span>Sair</span>
-
                 </a>
 
             </div>
 
         </aside>
 
-
-        <!-- =========================
-             ÁREA PRINCIPAL
-        ========================== -->
+        <!-- ÁREA PRINCIPAL -->
 
         <section class="content-area">
 
-            <!-- HEADER -->
+            <!-- CABEÇALHO -->
 
             <header class="topbar">
 
                 <div class="breadcrumb">
-
                     <span>Ficha de pacientes</span>
-
                     <span class="breadcrumb-arrow">›</span>
-
                     <span>Buscar paciente</span>
-
                 </div>
 
+                <a href="editar.html" class="doctor-mini" title="Editar perfil">
 
-                <div class="top-search">
-
-                    <input
-                        type="text"
-                        placeholder="Buscar paciente...">
-
-                    <svg viewBox="0 0 24 24" fill="none">
-
-                        <circle cx="10.5" cy="10.5" r="6.5"/>
-
-                        <path d="M16 16l5 5"/>
-
-                    </svg>
-
-                </div>
-
-
-                <div class="notification-area">
-
-                    <svg viewBox="0 0 24 24" fill="none">
-
-                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-
-                        <path d="M10 21h4"/>
-
-                    </svg>
-
-                    <span class="notification-number">3</span>
-
-                </div>
-
-
-                <div class="profile">
-
-                    <div class="profile-info">
-
-                        <strong>Dr Luis Gabriel Azevedo</strong>
-
-                        <span>Neurologista</span>
-
+                    <div class="doctor-mini-info">
+                        <span>Olá,</span>
+                        <strong id="nomeUsuarioTopo">Dr Luis Gabriel Azevedo</strong>
                     </div>
 
-                     
+                    <img
+                        src="img/img03.jfif"
+                        id="fotoUsuarioTopo"
+                        alt="Foto do profissional"
+                    >
 
+                    <i class="fa-solid fa-chevron-down"></i>
 
-                    <div class="profile-photo">
-
-                        <svg viewBox="0 0 24 24" fill="none">
-
-                            <circle cx="12" cy="8" r="3"/>
-
-                            <path d="M6 21c.7-4 2.7-6 6-6s5.3 2 6 6"/>
-
-                        </svg>
-
-                    </div>
-
-
-                    <svg
-                        class="profile-arrow"
-                        viewBox="0 0 24 24"
-                        fill="none">
-
-                        <path d="M6 9l6 6 6-6"/>
-
-                    </svg>
-
-                </div>
+                </a>
 
             </header>
-
 
             <!-- CONTEÚDO -->
 
@@ -1828,45 +1456,16 @@
 
                 <div class="dots"></div>
 
-
-                <!-- ECG DECORATIVO -->
-
                 <div class="ecg">
-
-                    <svg
-                        viewBox="0 0 900 180"
-                        preserveAspectRatio="none">
-
+                    <svg viewBox="0 0 900 180" preserveAspectRatio="none">
                         <path
-                            d="M0 120
-                            H180
-                            L220 120
-                            L245 90
-                            L270 145
-                            L305 35
-                            L340 120
-                            H410
-                            L450 120
-                            L480 95
-                            L505 140
-                            L530 70
-                            L555 120
-                            H700
-                            L730 120
-                            L755 100
-                            L780 140
-                            L805 50
-                            L830 120
-                            H900"
-
+                            d="M0 120 H180 L220 120 L245 90 L270 145 L305 35 L340 120 H410 L450 120 L480 95 L505 140 L530 70 L555 120 H700 L730 120 L755 100 L780 140 L805 50 L830 120 H900"
                             fill="none"
                             stroke="#8d8ce0"
-                            stroke-width="2"/>
-
+                            stroke-width="2"
+                        />
                     </svg>
-
                 </div>
-
 
                 <div class="page-content">
 
@@ -1874,19 +1473,14 @@
 
                     <div class="intro">
 
-                        <div class="intro-label">
-                            BUSCAR PACIENTE
-                        </div>
-
+                        <div class="intro-label">BUSCAR PACIENTE</div>
 
                         <div class="intro-line"></div>
-
 
                         <h1>
                             Encontre o paciente<br>
                             pelo código
                         </h1>
-
 
                         <p>
                             Digite o código do paciente para acessar
@@ -1894,244 +1488,159 @@
                             exames, consultas e demais informações.
                         </p>
 
-
                         <div class="benefits">
 
                             <div class="benefit">
-
                                 <div class="benefit-icon">
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none">
-
+                                    <svg viewBox="0 0 24 24" fill="none">
                                         <path
-                                            d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>
-
+                                            d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"
+                                            stroke="currentColor"
+                                            stroke-width="1.7"
+                                            stroke-linejoin="round"
+                                        />
                                         <path
-                                            d="M9 12l2 2 4-4"/>
-
+                                            d="M9 12l2 2 4-4"
+                                            stroke="currentColor"
+                                            stroke-width="1.7"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
                                     </svg>
-
                                 </div>
 
-
                                 <div class="benefit-text">
-
-                                    <strong>
-                                        Acesso seguro
-                                    </strong>
-
+                                    <strong>Acesso seguro</strong>
                                     <span>
                                         Dados protegidos com criptografia
                                         e autenticação.
                                     </span>
-
                                 </div>
-
                             </div>
 
-
                             <div class="benefit">
-
                                 <div class="benefit-icon">
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none">
-
-                                        <circle
-                                            cx="12"
-                                            cy="12"
-                                            r="8"/>
-
-                                        <path
-                                            d="M12 7v5l3 2"/>
-
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="8"
+                                            stroke="currentColor" stroke-width="1.7"/>
+                                        <path d="M12 7v5l3 2"
+                                            stroke="currentColor" stroke-width="1.7"
+                                            stroke-linecap="round"/>
                                     </svg>
-
                                 </div>
 
-
                                 <div class="benefit-text">
-
-                                    <strong>
-                                        Agilidade no atendimento
-                                    </strong>
-
+                                    <strong>Agilidade no atendimento</strong>
                                     <span>
                                         Localize o paciente em segundos
                                         e tenha tudo à mão.
                                     </span>
-
                                 </div>
-
                             </div>
 
-
                             <div class="benefit">
-
                                 <div class="benefit-icon">
-
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none">
-
-                                        <path
-                                            d="M6 4h12v16H6z"/>
-
-                                        <path
-                                            d="M9 8h6M9 12h6M9 16h4"/>
-
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M6 4h12v16H6z"
+                                            stroke="currentColor" stroke-width="1.7"/>
+                                        <path d="M9 8h6M9 12h6M9 16h4"
+                                            stroke="currentColor" stroke-width="1.7"
+                                            stroke-linecap="round"/>
                                     </svg>
-
                                 </div>
 
-
                                 <div class="benefit-text">
-
-                                    <strong>
-                                        Informações completas
-                                    </strong>
-
+                                    <strong>Informações completas</strong>
                                     <span>
                                         Histórico clínico, consultas,
                                         exames e dispositivos conectados.
                                     </span>
-
                                 </div>
-
                             </div>
 
                         </div>
-
                     </div>
 
-
-                    <!-- CARD -->
+                    <!-- CARD DE BUSCA -->
 
                     <div class="card">
 
                         <div class="card-icon">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none">
-
-                                <circle
-                                    cx="10.5"
-                                    cy="10.5"
-                                    r="5.5"/>
-
-                                <path d="M15 15l5 5"/>
-
-                                <path
-                                    d="M8.5 10.5c.5-1.5 1.5-2.2 2.5-2.2s2 .7 2.5 2.2"/>
-
-                                <path
-                                    d="M9 13.5c.7.7 1.3 1 2 1s1.3-.3 2-1"/>
-
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="10.5" cy="10.5" r="5.5"
+                                    stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M15 15l5 5"
+                                    stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round"/>
+                                <path d="M8.5 10.5c.5-1.5 1.5-2.2 2.5-2.2s2 .7 2.5 2.2"
+                                    stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round"/>
+                                <path d="M9 13.5c.7.7 1.3 1 2 1s1.3-.3 2-1"
+                                    stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round"/>
                             </svg>
-
                         </div>
 
-
-                        <h2>
-                            Código do paciente
-                        </h2>
-
+                        <h2>Código do paciente</h2>
 
                         <div class="subtitle">
                             Central de Neurologia
                         </div>
 
-
                         <div class="divider"></div>
-
 
                         <div class="instruction">
                             Digite o código único do paciente para continuar
                         </div>
 
-
-                       <form action="paciente.html" method="GET">
+                        <form action="paciente.html" method="GET">
 
                             <div class="input-wrapper">
 
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none">
-
-                                    <rect
-                                        x="4"
-                                        y="5"
-                                        width="16"
-                                        height="14"
-                                        rx="2"/>
-
-                                    <path
-                                        d="M8 9h2M8 13h2M14 9h3M14 13h3"/>
-
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="5" width="16" height="14" rx="2"
+                                        stroke="currentColor" stroke-width="1.7"/>
+                                    <path d="M8 9h2M8 13h2M14 9h3M14 13h3"
+                                        stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round"/>
                                 </svg>
-
 
                                 <input
                                     type="text"
                                     name="id_paciente"
                                     class="input-box"
                                     placeholder="Ex.: PCT-0012"
-                                    required>
+                                    required
+                                >
 
                             </div>
 
+                            <button type="submit" class="start-btn">
+                                <span>Buscar paciente</span>
 
-                            <button
-                                type="submit"
-                                class="start-btn">
-
-                                <span>
-                                    Buscar paciente
-                                </span>
-
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none">
-
-                                    <path d="M5 12h14"/>
-
-                                    <path d="M13 6l6 6-6 6"/>
-
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 12h14"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"/>
+                                    <path d="M13 6l6 6-6 6"
+                                        stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"/>
                                 </svg>
-
                             </button>
 
                         </form>
 
-
                         <div class="security">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none">
-
-                                <rect
-                                    x="5"
-                                    y="10"
-                                    width="14"
-                                    height="10"
-                                    rx="2"/>
-
-                                <path
-                                    d="M8 10V7a4 4 0 0 1 8 0v3"/>
-
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="5" y="10" width="14" height="10" rx="2"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"
+                                    stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round"/>
                             </svg>
 
-
-                            <span>
-                                Ambiente seguro e criptografado
-                            </span>
-
+                            <span>Ambiente seguro e criptografado</span>
                         </div>
 
                     </div>
@@ -2144,89 +1653,269 @@
 
     </div>
 
-
-    <!-- =========================
-         RODAPÉ
-    ========================== -->
+    <!-- RODAPÉ -->
 
     <footer class="footer">
 
         <div class="footer-logo">
-
-            <svg
-                viewBox="0 0 40 40"
-                fill="none">
-
+            <svg viewBox="0 0 40 40" fill="none">
                 <path
                     d="M2 18h8l3-7 5 16 5-11 3 5h12"
                     stroke="currentColor"
                     stroke-width="2"
                     stroke-linecap="round"
-                    stroke-linejoin="round"/>
-
+                    stroke-linejoin="round"
+                />
                 <path
                     d="M20 36C10 29 4 23 4 15C4 9 8 5 14 5c3 0 5 2 6 4 1-2 3-4 6-4 6 0 10 4 10 10"
                     stroke="currentColor"
                     stroke-width="2"
-                    stroke-linecap="round"/>
-
+                    stroke-linecap="round"
+                />
             </svg>
 
-
             <div class="footer-logo-text">
-
                 <strong>EMPS</strong>
-
                 <span>
                     Sistema de Monitoramento<br>
                     e Prevenção de Crises Epilépticas
                 </span>
-
             </div>
-
         </div>
-
 
         <div class="footer-center">
 
             <div class="footer-security">
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none">
-
-                    <rect
-                        x="5"
-                        y="10"
-                        width="14"
-                        height="10"
-                        rx="2"/>
-
-                    <path
-                        d="M8 10V7a4 4 0 0 1 8 0v3"/>
-
+                <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="10" width="14" height="10" rx="2"
+                        stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round"/>
                 </svg>
 
-
-                <span>
-                    Ambiente seguro e criptografado
-                </span>
-
+                <span>Ambiente seguro e criptografado</span>
             </div>
 
-
-            <span>
-                © 2024 EMPS. Todos os direitos reservados.
-            </span>
+            <span>© 2024 EMPS. Todos os direitos reservados.</span>
 
         </div>
-
 
         <div class="footer-right"></div>
 
     </footer>
 
 </div>
+
+<!-- MODAL DE SUPORTE -->
+
+<div class="support-overlay" id="supportOverlay" aria-hidden="true">
+
+    <div class="support-modal" role="dialog" aria-modal="true"
+        aria-labelledby="supportTitle">
+
+        <button class="support-close" type="button"
+            onclick="closeSupport()" aria-label="Fechar suporte">
+            &times;
+        </button>
+
+        <div class="support-header">
+
+            <div class="support-header-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h2 id="supportTitle">Como podemos ajudar?</h2>
+
+            <p>
+                Confira as perguntas frequentes.
+                Clique em uma delas para ver a solução.
+            </p>
+
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    Como encontrar um paciente cadastrado?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    Acesse <strong>Buscar paciente</strong> e digite o código
+                    do paciente no campo de pesquisa. O sistema utilizará
+                    essa informação para localizar o cadastro.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    Como acessar as informações de um paciente?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    Na busca de pacientes, informe o código correspondente.
+                    Após localizar o cadastro, selecione o paciente para
+                    acessar as informações disponíveis no sistema.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    Como utilizar a agenda?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    Acesse <strong>Agenda</strong> no menu lateral.
+                    Nessa tela é possível visualizar e gerenciar
+                    os compromissos cadastrados.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    Onde encontro os alertas?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    Consulte a área de alertas disponibilizada no sistema
+                    para verificar as notificações e os avisos recebidos.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" type="button">
+                    O que fazer se uma informação estiver incorreta?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="faq-answer">
+                    Verifique se o dado pode ser atualizado pela opção
+                    de edição disponível no sistema. Se o problema continuar,
+                    entre em contato com o suporte pelo e-mail abaixo.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="support-contact">
+
+            <strong>Não encontrou a solução?</strong>
+
+            <p>
+                Entre em contato com nossa equipe de suporte por e-mail
+                e descreva o problema encontrado.
+            </p>
+
+            <a class="support-email"
+                href="mailto:suporte@emps.com.br?subject=Suporte%20EMPS">
+
+                <i class="fa-regular fa-envelope"></i>
+                Entrar em contato por e-mail
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    /* ABRIR E FECHAR SUPORTE */
+
+    const supportOverlay = document.getElementById('supportOverlay');
+
+    function openSupport() {
+        supportOverlay.classList.add('active');
+        supportOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSupport() {
+        supportOverlay.classList.remove('active');
+        supportOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    supportOverlay.addEventListener('click', function(event) {
+        if (event.target === supportOverlay) {
+            closeSupport();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeSupport();
+        }
+    });
+
+    /* PERGUNTAS FREQUENTES */
+
+    document.querySelectorAll('.faq-question').forEach(function(button) {
+
+        button.addEventListener('click', function() {
+
+            const item = button.closest('.faq-item');
+            const jaAberto = item.classList.contains('open');
+
+            document.querySelectorAll('.faq-item').forEach(function(faq) {
+                faq.classList.remove('open');
+            });
+
+            if (!jaAberto) {
+                item.classList.add('open');
+            }
+
+        });
+
+    });
+
+    /* CARREGAR DADOS DO PROFISSIONAL */
+
+    function carregarPerfilTopo() {
+
+        const perfilSalvo = localStorage.getItem('empsProfile');
+
+        if (!perfilSalvo) return;
+
+        try {
+
+            const perfil = JSON.parse(perfilSalvo);
+
+            const nome = document.getElementById('nomeUsuarioTopo');
+            const foto = document.getElementById('fotoUsuarioTopo');
+
+            const nomeSalvo = perfil.name || perfil.nome;
+            const fotoSalva = perfil.photo || perfil.foto || perfil.foto_perfil;
+
+            if (nomeSalvo && nome) {
+                nome.textContent = nomeSalvo;
+            }
+
+            if (fotoSalva && foto) {
+                foto.src = fotoSalva;
+            }
+
+            if (foto) {
+                foto.onerror = function() {
+                    this.onerror = null;
+                    this.src = 'img/img03.jfif';
+                };
+            }
+
+        } catch (erro) {
+            console.error('Erro ao carregar perfil:', erro);
+        }
+
+    }
+
+    document.addEventListener('DOMContentLoaded', carregarPerfilTopo);
+</script>
 
 </body>
 </html>

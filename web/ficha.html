@@ -1110,303 +1110,176 @@
         ========================================================== */
 
         .support-overlay {
-
             position: fixed;
-
             inset: 0;
-
-            background:
-                rgba(35,29,65,0.52);
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            padding: 20px;
-
-            opacity: 0;
-
-            visibility: hidden;
-
-            transition: 0.25s;
-
             z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 29, 65, 0.52);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
         }
 
-
         .support-overlay.show {
-
             opacity: 1;
-
             visibility: visible;
         }
 
-
         .support-modal {
-
+            position: relative;
             width: min(650px, 100%);
-
             max-height: 88vh;
-
             overflow-y: auto;
-
-            background: white;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 25px 70px
-                rgba(31,24,65,0.25);
-
-            padding: 28px;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(31, 24, 65, 0.25);
         }
-
-
-        .support-modal-header {
-
-            display: flex;
-
-            align-items: flex-start;
-
-            justify-content: space-between;
-
-            margin-bottom: 22px;
-        }
-
-
-        .support-modal-title {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 13px;
-        }
-
-
-        .support-modal-title > i {
-
-            width: 43px;
-            height: 43px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            background: #f0ebff;
-
-            color: #6347bd;
-
-            border-radius: 11px;
-
-            font-size: 20px;
-        }
-
-
-        .support-modal-title h2 {
-
-            color: #363447;
-
-            font-size: 18px;
-
-            margin-bottom: 4px;
-        }
-
-
-        .support-modal-title p {
-
-            color: #8d8a9d;
-
-            font-size: 10px;
-        }
-
 
         .support-close {
-
-            width: 32px;
-            height: 32px;
-
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
             border: none;
-
-            background: #f5f3f8;
-
             border-radius: 50%;
-
+            background: #f5f3f8;
             color: #777386;
-
-            font-size: 17px;
-        }
-
-
-        .support-close:hover {
-
-            background: #eeeaf7;
-
-            color: #4d3a92;
-        }
-
-
-        .faq-list {
-
-            display: flex;
-
-            flex-direction: column;
-
-            gap: 8px;
-        }
-
-
-        .faq-item {
-
-            border: 1px solid #eae8f0;
-
-            border-radius: 10px;
-
-            overflow: hidden;
-        }
-
-
-        .faq-question {
-
-            width: 100%;
-
-            min-height: 48px;
-
-            border: none;
-
-            background: white;
-
-            padding: 0 15px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            gap: 15px;
-
-            text-align: left;
-
-            color: #514e63;
-
-            font-size: 11px;
-
-            font-weight: 600;
-        }
-
-
-        .faq-question i {
-
-            color: #7359c2;
-
+            font-size: 23px;
+            line-height: 1;
             transition: 0.2s;
         }
 
-
-        .faq-answer {
-
-            max-height: 0;
-
-            overflow: hidden;
-
-            padding: 0 15px;
-
-            color: #777486;
-
-            font-size: 10px;
-
-            line-height: 1.6;
-
-            transition:
-                max-height 0.25s,
-                padding 0.25s;
+        .support-close:hover {
+            background: #eeeaf7;
+            color: var(--primary-dark);
         }
 
-
-        .faq-item.open .faq-answer {
-
-            max-height: 150px;
-
-            padding:
-                0 15px 15px;
+        .support-header {
+            margin-bottom: 24px;
+            padding-right: 35px;
         }
 
-
-        .faq-item.open .faq-question i {
-
-            transform: rotate(180deg);
-        }
-
-
-        .support-contact {
-
-            margin-top: 20px;
-
-            padding: 18px;
-
-            background: #f6f3ff;
-
-            border-radius: 11px;
-        }
-
-
-        .support-contact strong {
-
-            display: block;
-
-            color: #50496a;
-
-            font-size: 12px;
-
-            margin-bottom: 7px;
-        }
-
-
-        .support-contact p {
-
-            color: #858194;
-
-            font-size: 10px;
-
-            line-height: 1.5;
-
-            margin-bottom: 13px;
-        }
-
-
-        .support-email {
-
-            min-height: 36px;
-
-            padding: 0 14px;
-
-            display: inline-flex;
-
+        .support-header-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
             align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            background: #f0ebff;
+            color: #6347bd;
+            font-size: 21px;
+        }
 
-            gap: 8px;
+        .support-header h2 {
+            margin-bottom: 6px;
+            color: #363447;
+            font-size: 20px;
+        }
 
-            border-radius: 7px;
+        .support-header p {
+            color: #8d8a9d;
+            font-size: 11px;
+            line-height: 1.5;
+        }
 
-            background: var(--primary);
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
 
-            color: white;
+        .faq-item {
+            overflow: hidden;
+            border: 1px solid #eae8f0;
+            border-radius: 10px;
+        }
 
-            font-size: 10px;
-
+        .faq-question {
+            width: 100%;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 15px;
+            border: none;
+            background: var(--white);
+            color: #514e63;
+            text-align: left;
+            font-size: 11px;
             font-weight: 600;
         }
 
-
-        .support-email:hover {
-
-            background: var(--primary-dark);
+        .faq-question i {
+            flex-shrink: 0;
+            color: #7359c2;
+            transition: transform 0.2s;
         }
 
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 15px;
+            color: #777486;
+            font-size: 10px;
+            line-height: 1.7;
+            transition: max-height 0.25s ease, padding 0.25s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 180px;
+            padding: 0 15px 15px;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .support-contact {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 11px;
+            background: #f6f3ff;
+        }
+
+        .support-contact strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #50496a;
+            font-size: 12px;
+        }
+
+        .support-contact p {
+            margin-bottom: 13px;
+            color: #858194;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .support-email {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 14px;
+            border-radius: 7px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 10px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .support-email:hover {
+            background: var(--primary-dark);
+        }
 
         /* =========================================================
            RESPONSIVIDADE
@@ -1609,8 +1482,17 @@
 
 
             .support-modal {
+                padding: 22px 18px;
+                max-height: 90vh;
+            }
 
-                padding: 20px;
+            .support-header h2 {
+                font-size: 18px;
+            }
+
+            .support-email {
+                width: 100%;
+                justify-content: center;
             }
 
         }
@@ -1718,26 +1600,14 @@
                 onclick="openSupport()"
                 role="button"
                 tabindex="0"
-                onkeydown="
-                    if(event.key==='Enter' || event.key===' ')
-                    openSupport()
-                "
+                onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openSupport(); }"
+                aria-label="Abrir suporte"
             >
-
                 <i class="fa-solid fa-headset"></i>
-
                 <div>
-
-                    <strong>
-                        Precisa de ajuda?
-                    </strong>
-
-                    <span>
-                        Acesse o suporte
-                    </span>
-
+                    <strong>Precisa de ajuda?</strong>
+                    <span>Acesse o suporte</span>
                 </div>
-
             </div>
 
 
@@ -1942,8 +1812,7 @@
                 <div class="pagination">
 
 
-                   <span class="pagination-info" id="paginationInfo">
-
+                    <span class="pagination-info" id="paginationInfo"></span>
 
                     <div
                         class="pagination-buttons"
@@ -1991,276 +1860,92 @@
      MODAL DE SUPORTE
 ========================================================= -->
 
-<div
-    class="support-overlay"
-    id="supportOverlay"
-    aria-hidden="true"
->
+<div class="support-overlay" id="supportOverlay" aria-hidden="true">
+    <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+        <button class="support-close" type="button" onclick="closeSupport()" aria-label="Fechar suporte">
+            &times;
+        </button>
 
-
-    <div class="support-modal">
-
-
-        <div class="support-modal-header">
-
-
-            <div class="support-modal-title">
-
-
+        <div class="support-header">
+            <div class="support-header-icon">
                 <i class="fa-solid fa-headset"></i>
-
-
-                <div>
-
-                    <h2>
-                        Central de suporte
-                    </h2>
-
-                    <p>
-                        Encontre respostas para as dúvidas mais comuns.
-                    </p>
-
-                </div>
-
-
             </div>
-
-
-            <button
-                class="support-close"
-                onclick="closeSupport()"
-                aria-label="Fechar suporte"
-            >
-
-                <i class="fa-solid fa-xmark"></i>
-
-            </button>
-
-
+            <h2 id="supportTitle">Como podemos ajudar?</h2>
+            <p>Confira as perguntas frequentes. Clique em uma delas para ver a solução.</p>
         </div>
-
-
 
         <div class="faq-list">
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Como cadastrar um novo paciente?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Como encontrar um paciente cadastrado?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Clique no botão
-                    <strong>“Novo paciente”</strong>
-                    no canto superior da tela.
-                    Você será direcionado para o cadastro,
-                    onde poderá preencher as informações
-                    necessárias do paciente.
-
+                    Utilize o campo <strong>Pesquisar paciente</strong> para procurar pelo nome, CPF ou telefone. Você também pode acessar <strong>Buscar paciente</strong> pelo menu lateral.
                 </div>
-
             </div>
 
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Como encontrar um paciente cadastrado?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Como acessar as informações de um paciente?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Utilize o campo
-                    <strong>“Pesquisar paciente”</strong>
-                    para procurar pelo nome.
-                    Para uma busca mais detalhada,
-                    utilize a opção
-                    <strong>Buscar paciente</strong>
-                    no menu lateral.
-
+                    Localize o paciente na tabela e clique no botão de visualização, representado pelo ícone de olho, na coluna <strong>Ação</strong>.
                 </div>
-
             </div>
 
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Como acessar as informações de um paciente?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Como utilizar a agenda?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Localize o paciente na tabela
-                    e clique no botão de visualização
-                    correspondente ao cadastro.
-
+                    Acesse <strong>Agenda</strong> no menu lateral para visualizar e gerenciar os compromissos cadastrados.
                 </div>
-
             </div>
 
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Como acessar a agenda?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Onde encontro os alertas?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Clique em
-                    <strong>Agenda</strong>
-                    no menu lateral para consultar
-                    e acompanhar os horários e consultas
-                    cadastradas.
-
+                    Acesse <strong>Alertas</strong> pelo menu lateral para consultar as notificações disponíveis no sistema.
                 </div>
-
             </div>
 
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Onde encontro os alertas?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    Como alterar meus dados profissionais?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Clique em
-                    <strong>Alertas</strong>
-                    no menu lateral para acessar
-                    as notificações do sistema.
-
+                    Clique no seu nome ou na sua foto, no canto superior direito, para acessar a tela <strong>Editar perfil</strong>.
                 </div>
-
             </div>
 
-
-
             <div class="faq-item">
-
-                <button
-                    class="faq-question"
-                    type="button"
-                >
-
-                    <span>
-                        Como alterar meus dados profissionais?
-                    </span>
-
+                <button class="faq-question" type="button" aria-expanded="false">
+                    O que fazer se uma informação estiver incorreta?
                     <i class="fa-solid fa-chevron-down"></i>
-
                 </button>
-
-
                 <div class="faq-answer">
-
-                    Clique no seu nome ou na sua foto
-                    no canto superior direito.
-                    Você será direcionado para a tela
-                    <strong>Editar perfil</strong>.
-                    Depois de salvar, os dados atualizados
-                    serão utilizados pelas outras telas.
-
+                    Verifique se o dado pode ser atualizado pela opção de edição disponível no sistema. Se o problema continuar, entre em contato com nossa equipe pelo e-mail abaixo.
                 </div>
-
             </div>
-
-
         </div>
-
-
 
         <div class="support-contact">
-
-
-            <strong>
-                Não encontrou a solução?
-            </strong>
-
-
-            <p>
-                Entre em contato com nossa equipe de suporte
-                por e-mail e descreva o problema encontrado.
-            </p>
-
-
-            <a
-                class="support-email"
-                href="mailto:suporte@emps.com.br?subject=Suporte%20EMPS"
-            >
-
+            <strong>Não encontrou a solução?</strong>
+            <p>Entre em contato com nossa equipe de suporte por e-mail e descreva o problema encontrado.</p>
+            <a class="support-email" href="mailto:suporte@emps.com.br?subject=Suporte%20EMPS">
                 <i class="fa-regular fa-envelope"></i>
-
                 Entrar em contato por e-mail
-
             </a>
-
-
         </div>
-
-
     </div>
-
 </div>
-
 
 
 <script src="js/api.js"></script>
@@ -3047,65 +2732,25 @@
 
 
 
-   window.location.href =
-    `paciente.html?id_paciente=${encodeURIComponent(id)}`;
-    {
-
-        const paciente =
-            pacientesFiltrados[
-                indice
-            ];
-
+    function openPatient(indice) {
+        const paciente = pacientesFiltrados[indice];
 
         if (!paciente) {
-
             return;
-
         }
 
-
-        const id =
-            getPatientValue(
-                paciente,
-                [
-                    "id",
-                    "pacienteId"
-                ]
-            );
-
-
-        const nome =
-            getPatientValue(
-                paciente,
-                [
-                    "nome",
-                    "name",
-                    "nomeCompleto"
-                ]
-            );
-
+        const id = getPatientValue(paciente, ["id", "id_paciente", "pacienteId"]);
+        const nome = getPatientValue(paciente, ["nome", "name", "nomeCompleto"]);
 
         if (id) {
-
-            window.location.href =
-                "busca.html?id=" +
-                encodeURIComponent(id);
-
+            window.location.href = "paciente.html?id_paciente=" + encodeURIComponent(id);
             return;
-
         }
-
 
         if (nome) {
-
-            window.location.href =
-                "busca.html?nome=" +
-                encodeURIComponent(nome);
-
+            window.location.href = "paciente.html?nome=" + encodeURIComponent(nome);
         }
-
     }
-
 
 
     /* =========================================================
@@ -3293,6 +2938,7 @@
                                     item.classList.add(
                                         "open"
                                     );
+                                    this.setAttribute("aria-expanded", "true");
 
                                 }
 

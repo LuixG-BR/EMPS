@@ -1,16 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EMPS - Agenda</title>
 
-    <!-- FullCalendar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
-
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
@@ -18,121 +19,207 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #5930c8;
+            --primary-dark: #4822b0;
+            --primary-light: #f1edff;
+            --text: #29293d;
+            --text-soft: #77778a;
+            --text-light: #a2a2b2;
+            --border: #e9e8f0;
+            --background: #fafafd;
+            --white: #ffffff;
         }
 
         body {
-            background: #eef3ff;
-            color: #171a58;
+            background: var(--background);
+            color: var(--text);
             min-height: 100vh;
         }
 
-        /* =========================================
-           SIDEBAR
-        ========================================= */
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
             left: 0;
             top: 0;
-            width: 225px;
-            height: 100vh;
-            background: #ffffff;
-            border-right: 1px solid #e7e9f2;
-            padding: 25px 15px;
+            bottom: 0;
+            width: 270px;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
             z-index: 1000;
         }
 
         .logo {
+            height: 92px;
+            padding: 0 26px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 10px;
-            margin-bottom: 35px;
+            border-bottom: 1px solid #f0eff5;
         }
 
         .logo-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, #6030cf, #5520bc);
-            border-radius: 11px;
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: #5b42aa;
+            font-size: 35px;
+        }
+
+        .logo-info {
+            margin-left: 9px;
+        }
+
+        .logo-info h2 {
+            font-size: 27px;
+            color: #514088;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .logo-info p {
+            font-size: 7px;
+            color: #777687;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            padding: 13px 11px;
+            gap: 4px;
+        }
+
+        .sidebar nav a {
+            min-height: 50px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #656578;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        .sidebar nav a i {
+            width: 18px;
+            text-align: center;
+            font-size: 17px;
+            color: #737386;
+        }
+
+        .sidebar nav a:hover {
+            background: #f5f2ff;
+            color: var(--primary);
+        }
+
+        .sidebar nav a:hover i {
+            color: var(--primary);
+        }
+
+        .sidebar nav a.active {
+            background: linear-gradient(135deg, #5124bd, #6d3bd5);
+            color: white;
+            box-shadow: 0 5px 13px rgba(88, 47, 200, 0.16);
+        }
+
+        .sidebar nav a.active i {
             color: white;
         }
 
-        .logo span {
-            font-size: 22px;
-            font-weight: 700;
-            color: #171a58;
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 19px 12px 21px;
         }
 
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .menu a {
-            text-decoration: none;
-            color: #70749a;
+        .support-box {
+            min-height: 78px;
+            background: #f6f3ff;
+            border-radius: 8px;
+            padding: 15px;
             display: flex;
             align-items: center;
             gap: 13px;
-            padding: 13px 14px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .support-box:hover {
+            background: #eee9ff;
+            transform: translateY(-1px);
+        }
+
+        .support-box i {
+            color: #674fc0;
+            font-size: 28px;
+        }
+
+        .support-box div {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .support-box strong {
+            font-size: 10px;
+            color: #39334f;
+        }
+
+        .support-box span {
+            font-size: 9px;
+            color: #858094;
+        }
+
+        .logout {
+            height: 47px;
+            width: 100%;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 0 18px;
+            border-radius: 8px;
+            color: #656578;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
             transition: 0.2s;
         }
 
-        .menu a:hover {
-            background: #f1edff;
-            color: #6030cf;
+        .logout i {
+            width: 18px;
+            text-align: center;
+            font-size: 17px;
         }
 
-        .menu a.active {
-            background: linear-gradient(135deg, #6030cf, #5520bc);
-            color: white;
-            box-shadow: 0 6px 15px rgba(96, 48, 207, 0.22);
+        .logout:hover {
+            background: #fff0f0;
+            color: #ce5050;
         }
 
-        .menu a i {
-            width: 19px;
-            height: 19px;
-        }
-
-        .alert-menu {
-            position: relative;
-        }
-
-        .alert-badge {
-            position: absolute;
-            right: 12px;
-            background: #ef476f;
-            color: white;
-            font-size: 10px;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* =========================================
-           TOPBAR
-        ========================================= */
+        /* TOPBAR */
 
         .topbar {
             position: fixed;
-            left: 225px;
+            left: 270px;
             right: 0;
             top: 0;
             height: 70px;
-            background: #ffffff;
-            border-bottom: 1px solid #e7e9f2;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -146,94 +233,50 @@
         }
 
         .breadcrumb strong {
-            color: #171a58;
-        }
-
-        .top-actions {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .search {
-            width: 240px;
-            height: 38px;
-            background: #f5f6fb;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            padding: 0 12px;
-            gap: 8px;
-        }
-
-        .search i {
-            color: #8589a8;
-            width: 17px;
-        }
-
-        .search input {
-            border: none;
-            outline: none;
-            background: transparent;
-            width: 100%;
-            color: #171a58;
-            font-size: 13px;
-        }
-
-        .notification {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f5f6fb;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .notification i {
-            width: 19px;
-            color: #5f6389;
-        }
-
-        .notification-dot {
-            position: absolute;
-            right: 8px;
-            top: 7px;
-            width: 7px;
-            height: 7px;
-            background: #ef476f;
-            border-radius: 50%;
+            color: var(--text);
         }
 
         .profile {
             display: flex;
             align-items: center;
             gap: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            min-width: 0;
         }
 
         .profile-avatar {
             width: 38px;
             height: 38px;
+            min-width: 38px;
             background: #ded6ff;
-            color: #6030cf;
+            color: var(--primary);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 13px;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
         }
 
         .profile-info {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .profile-info strong {
             font-size: 13px;
-            color: #171a58;
+            color: var(--text);
+            white-space: nowrap;
         }
 
         .profile-info span {
@@ -242,13 +285,16 @@
             margin-top: 2px;
         }
 
-        /* =========================================
-           MAIN
-        ========================================= */
+        .profile:hover .profile-info strong {
+            color: var(--primary);
+        }
+
+        /* MAIN */
 
         .main {
-            margin-left: 225px;
+            margin-left: 270px;
             padding: 100px 30px 40px;
+            min-height: 100vh;
         }
 
         .page-header {
@@ -260,7 +306,7 @@
 
         .page-header h1 {
             font-size: 27px;
-            color: #171a58;
+            color: var(--text);
             margin-bottom: 7px;
         }
 
@@ -271,7 +317,7 @@
 
         .new-appointment {
             text-decoration: none;
-            background: linear-gradient(135deg, #6030cf, #5520bc);
+            background: linear-gradient(135deg, #5124bd, #6d3bd5);
             color: white;
             padding: 12px 18px;
             border-radius: 10px;
@@ -289,13 +335,7 @@
             box-shadow: 0 8px 18px rgba(96, 48, 207, 0.27);
         }
 
-        .new-appointment i {
-            width: 17px;
-        }
-
-        /* =========================================
-           STATS
-        ========================================= */
+        /* ESTATÍSTICAS */
 
         .stats {
             display: grid;
@@ -319,7 +359,7 @@
             height: 43px;
             border-radius: 12px;
             background: #f0ebff;
-            color: #6030cf;
+            color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -342,12 +382,10 @@
 
         .stat-info strong {
             font-size: 21px;
-            color: #171a58;
+            color: var(--text);
         }
 
-        /* =========================================
-           CALENDAR CARD
-        ========================================= */
+        /* CALENDÁRIO */
 
         .calendar-card {
             background: white;
@@ -366,7 +404,7 @@
 
         .calendar-header h2 {
             font-size: 17px;
-            color: #171a58;
+            color: var(--text);
         }
 
         .filter-button {
@@ -382,14 +420,6 @@
             font-size: 12px;
         }
 
-        .filter-button i {
-            width: 15px;
-        }
-
-        /* =========================================
-           FULLCALENDAR
-        ========================================= */
-
         #calendar {
             width: 100%;
         }
@@ -399,7 +429,7 @@
         }
 
         .fc .fc-toolbar-title {
-            color: #171a58;
+            color: var(--text);
             font-size: 19px;
             font-weight: 700;
         }
@@ -455,41 +485,192 @@
             opacity: 0.88;
         }
 
-        /* =========================================
-           RESPONSIVIDADE
-        ========================================= */
+        /* SUPORTE */
+
+        .support-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(32, 25, 58, 0.48);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+
+        .support-overlay.show {
+            display: flex;
+        }
+
+        .support-modal {
+            width: min(620px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(40, 25, 90, 0.22);
+            padding: 26px;
+            position: relative;
+        }
+
+        .support-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #f3f0fb;
+            color: #68627c;
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .support-close:hover {
+            background: #e9e4fb;
+            color: #5930c8;
+        }
+
+        .support-header {
+            padding-right: 42px;
+            margin-bottom: 20px;
+        }
+
+        .support-header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #f0ecff;
+            color: #5d43b2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .support-header h2 {
+            color: #343247;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .support-header p {
+            color: #858294;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-item {
+            border: 1px solid #e9e7f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            min-height: 48px;
+            border: none;
+            background: #fff;
+            color: #4c495e;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .faq-question:hover {
+            background: #faf8ff;
+            color: #5930c8;
+        }
+
+        .faq-question i {
+            color: #806bc4;
+            transition: transform 0.2s;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 14px 14px;
+            color: #777487;
+            font-size: 10px;
+            line-height: 1.65;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .support-contact {
+            margin-top: 20px;
+            padding: 17px;
+            border-radius: 11px;
+            background: #f6f3ff;
+            border: 1px solid #ebe5ff;
+        }
+
+        .support-contact strong {
+            display: block;
+            color: #4c4762;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .support-contact p {
+            color: #858294;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .support-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 34px;
+            padding: 0 14px;
+            border-radius: 7px;
+            background: #5930c8;
+            color: #fff;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .support-email:hover {
+            background: #4822b0;
+        }
+
+        /* RESPONSIVIDADE */
 
         @media (max-width: 1100px) {
-
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            .search {
-                width: 190px;
-            }
         }
 
-        @media (max-width: 950px) {
-
+        @media (max-width: 750px) {
             .sidebar {
-                width: 200px;
-            }
-
-            .topbar {
-                left: 200px;
-            }
-
-            .main {
-                margin-left: 200px;
-            }
-        }
-
-        @media (max-width: 760px) {
-
-            .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                width: 72px;
             }
 
             .logo {
@@ -497,44 +678,75 @@
                 padding: 0;
             }
 
-            .logo span {
+            .logo-info {
                 display: none;
             }
 
-            .menu a {
+            .sidebar nav {
+                padding: 12px 8px;
+            }
+
+            .sidebar nav a {
+                min-height: 46px;
                 justify-content: center;
-                padding: 13px 8px;
+                padding: 0;
             }
 
-            .menu a span {
+            .sidebar nav a span {
                 display: none;
             }
 
-            .alert-badge {
-                right: 3px;
-                top: 5px;
+            .sidebar nav a i {
+                width: auto;
+            }
+
+            .sidebar-bottom {
+                padding: 19px 8px 21px;
+            }
+
+            .support-box {
+                justify-content: center;
+                padding: 10px 0;
+            }
+
+            .support-box div {
+                display: none;
+            }
+
+            .logout {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .logout span {
+                display: none;
             }
 
             .topbar {
-                left: 70px;
+                left: 72px;
                 padding: 0 15px;
+            }
+
+            .main {
+                margin-left: 72px;
+                padding: 90px 18px 30px;
             }
 
             .breadcrumb {
                 display: none;
             }
 
-            .main {
-                margin-left: 70px;
-                padding: 90px 18px 30px;
+            .profile {
+                margin-left: auto;
             }
 
             .profile-info {
-                display: none;
+                display: flex;
             }
 
-            .search {
-                width: 180px;
+            .profile-info strong {
+                font-size: 12px;
+                white-space: nowrap;
             }
 
             .page-header {
@@ -561,21 +773,33 @@
         }
 
         @media (max-width: 480px) {
-
             .topbar {
                 height: 62px;
+                padding: 0 10px;
             }
 
             .main {
                 padding: 80px 12px 25px;
             }
 
-            .top-actions {
-                gap: 8px;
+            .profile {
+                gap: 7px;
             }
 
-            .search {
-                width: 135px;
+            .profile-avatar {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                font-size: 11px;
+            }
+
+            .profile-info strong {
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .profile-info span {
+                font-size: 10px;
             }
 
             .stats {
@@ -610,61 +834,78 @@
                 font-size: 10px;
                 padding: 5px 7px;
             }
+
+            .support-modal {
+                padding: 22px 17px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- =========================================
-         SIDEBAR
-    ========================================= -->
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
         <div class="logo">
             <div class="logo-icon">
-                <i data-lucide="heart-pulse"></i>
+                <i class="fa-solid fa-brain"></i>
             </div>
 
-            <span>EMPS</span>
+            <div class="logo-info">
+                <h2>EMPS</h2>
+                <p>Sistema de Monitoramento e Prevenção de Crises Epilépticas</p>
+            </div>
         </div>
 
-        <nav class="menu">
-
+        <nav>
             <a href="perfil.html">
-                <i data-lucide="layout-dashboard"></i>
+                <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
 
             <a href="ficha.html">
-                <i data-lucide="file-text"></i>
+                <i class="fa-regular fa-folder-open"></i>
                 <span>Ficha de pacientes</span>
             </a>
 
             <a href="busca.html">
-                <i data-lucide="search"></i>
+                <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Buscar paciente</span>
             </a>
 
             <a href="agenda.html" class="active">
-                <i data-lucide="calendar-days"></i>
+                <i class="fa-regular fa-calendar-days"></i>
                 <span>Agenda</span>
             </a>
+        </nav>
 
-            <a href="login.html">
-                <i data-lucide="log-out"></i>
+        <div class="sidebar-bottom">
+
+            <div class="support-box" onclick="openSupport()" role="button" tabindex="0"
+                onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openSupport(); }">
+
+                <i class="fa-regular fa-circle-question"></i>
+
+                <div>
+                    <strong>Precisa de ajuda?</strong>
+                    <span>Entre em contato com o suporte</span>
+                </div>
+
+            </div>
+
+            <a href="login.html" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
                 <span>Sair</span>
             </a>
 
-        </nav>
+        </div>
 
     </aside>
 
 
-    <!-- =========================================
-         TOPBAR
-    ========================================= -->
+    <!-- TOPBAR -->
 
     <header class="topbar">
 
@@ -672,39 +913,23 @@
             EMPS / <strong>Agenda</strong>
         </div>
 
-        <div class="top-actions">
+        <a href="editar.html" class="profile" title="Editar perfil">
 
-            <div class="search">
-                <i data-lucide="search"></i>
-                <input type="text" placeholder="Buscar...">
+            <div class="profile-avatar" id="profileAvatar">
+                DR
             </div>
 
-            <div class="notification">
-                <i data-lucide="bell"></i>
-                <div class="notification-dot"></div>
+            <div class="profile-info">
+                <strong id="profileName">Olá, carregando...</strong>
+                <span id="profileSpecialty"></span>
             </div>
 
-            <div class="profile">
-
-                <div class="profile-avatar">
-                    RO
-                </div>
-
-                <div class="profile-info">
-                    <strong>Dr. Rafael Oliveira</strong>
-                    <span>Neurologista</span>
-                </div>
-
-            </div>
-
-        </div>
+        </a>
 
     </header>
 
 
-    <!-- =========================================
-         CONTEÚDO
-    ========================================= -->
+    <!-- CONTEÚDO -->
 
     <main class="main">
 
@@ -723,14 +948,11 @@
         </div>
 
 
-        <!-- =========================================
-             ESTATÍSTICAS
-        ========================================= -->
+        <!-- ESTATÍSTICAS -->
 
         <section class="stats">
 
             <div class="stat-card">
-
                 <div class="stat-icon">
                     <i data-lucide="calendar-check"></i>
                 </div>
@@ -739,12 +961,9 @@
                     <span>Consultas hoje</span>
                     <strong id="consultasHoje">0</strong>
                 </div>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon">
                     <i data-lucide="calendar-clock"></i>
                 </div>
@@ -753,12 +972,9 @@
                     <span>Próximas consultas</span>
                     <strong id="proximasConsultas">0</strong>
                 </div>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon">
                     <i data-lucide="users"></i>
                 </div>
@@ -767,12 +983,9 @@
                     <span>Pacientes agendados</span>
                     <strong id="pacientesAgendados">0</strong>
                 </div>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon">
                     <i data-lucide="rotate-ccw"></i>
                 </div>
@@ -781,27 +994,22 @@
                     <span>Retornos</span>
                     <strong id="retornos">0</strong>
                 </div>
-
             </div>
 
         </section>
 
 
-        <!-- =========================================
-             CALENDÁRIO
-        ========================================= -->
+        <!-- CALENDÁRIO -->
 
         <section class="calendar-card">
 
             <div class="calendar-header">
-
                 <h2>Calendário</h2>
 
                 <button class="filter-button" type="button">
                     <i data-lucide="filter"></i>
                     Filtros
                 </button>
-
             </div>
 
             <div id="calendar"></div>
@@ -811,20 +1019,186 @@
     </main>
 
 
-    <!-- FullCalendar -->
+    <!-- MODAL DE SUPORTE -->
+
+    <div class="support-overlay" id="supportOverlay" aria-hidden="true">
+
+        <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+
+            <button class="support-close" type="button" onclick="closeSupport()" aria-label="Fechar suporte">
+                &times;
+            </button>
+
+            <div class="support-header">
+                <div class="support-header-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h2 id="supportTitle">Como podemos ajudar?</h2>
+                <p>Confira as perguntas frequentes. Clique em uma delas para ver a solução.</p>
+            </div>
+
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        Como encontrar um paciente cadastrado?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="faq-answer">
+                        Acesse <strong>Buscar paciente</strong> e digite o nome do paciente no campo de pesquisa.
+                        O sistema exibirá os pacientes correspondentes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        Como acessar as informações de um paciente?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="faq-answer">
+                        Na lista de pacientes, selecione o paciente desejado para acessar as informações disponíveis no sistema.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        Como utilizar a agenda?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="faq-answer">
+                        Acesse <strong>Agenda</strong> no menu lateral. Nessa tela é possível visualizar e gerenciar os compromissos cadastrados.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        Onde encontro os alertas?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="faq-answer">
+                        Acesse <strong>Alertas</strong> no menu lateral. O ícone de sino também indica quando existem notificações disponíveis.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        O que fazer se uma informação estiver incorreta?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="faq-answer">
+                        Verifique se o dado pode ser atualizado pela opção de edição disponível no sistema.
+                        Se o problema continuar, entre em contato com o suporte pelo e-mail abaixo.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="support-contact">
+                <strong>Não encontrou a solução?</strong>
+
+                <p>Entre em contato com nossa equipe de suporte por e-mail e descreva o problema encontrado.</p>
+
+                <a class="support-email" href="mailto:suporte@emps.com.br?subject=Suporte%20EMPS">
+                    <i class="fa-regular fa-envelope"></i>
+                    Entrar em contato por e-mail
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FULLCALENDAR -->
+
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 
     <script>
+
+        /* =========================================
+           CARREGAR DADOS DO PROFISSIONAL
+           MESMA LÓGICA DO PERFIL.HTML
+        ========================================= */
+
+        function aplicarDadosProfissional() {
+
+            try {
+
+                const savedProfile = JSON.parse(
+                    localStorage.getItem("empsProfile")
+                );
+
+                if (!savedProfile) {
+                    return;
+                }
+
+                /* NOME */
+
+                if (savedProfile.name) {
+
+                    document.getElementById("profileName").textContent =
+                        "Olá, " + savedProfile.name;
+
+                    const partesNome = savedProfile.name
+                        .trim()
+                        .split(/\s+/)
+                        .filter(Boolean);
+
+                    const iniciais = partesNome.length > 1
+                        ? partesNome[0][0] + partesNome[partesNome.length - 1][0]
+                        : partesNome[0].substring(0, 2);
+
+                    document.getElementById("profileAvatar").textContent =
+                        iniciais.toUpperCase();
+
+                }
+
+                /* FOTO */
+
+                if (savedProfile.photo) {
+
+                    document.getElementById("profileAvatar").innerHTML =
+                        `<img src="${savedProfile.photo}" alt="Foto do profissional">`;
+
+                }
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao aplicar dados do profissional:",
+                    erro
+                );
+
+            }
+
+        }
+
+
         document.addEventListener('DOMContentLoaded', function () {
 
             lucide.createIcons();
+
+            aplicarDadosProfissional();
+
 
             /* =========================================
                BUSCAR CONSULTAS SALVAS
             ========================================= */
 
-            const consultasSalvas =
-                JSON.parse(localStorage.getItem('empsConsultas')) || [];
+            let consultasSalvas = [];
+
+            try {
+                consultasSalvas =
+                    JSON.parse(localStorage.getItem('empsConsultas')) || [];
+            } catch (erro) {
+                console.error('Erro ao carregar consultas:', erro);
+            }
 
 
             /* =========================================
@@ -834,7 +1208,7 @@
             const eventos = consultasSalvas.map(function (consulta) {
 
                 return {
-                    id: consulta.id,
+                    id: String(consulta.id),
                     title: consulta.tipo + ' - ' + consulta.paciente,
                     start: consulta.data + 'T' + consulta.horario
                 };
@@ -846,62 +1220,50 @@
                CALENDÁRIO
             ========================================= */
 
-            const calendarEl =
-                document.getElementById('calendar');
+            const calendarEl = document.getElementById('calendar');
 
+            const calendar = new FullCalendar.Calendar(calendarEl, {
 
-            const calendar =
-                new FullCalendar.Calendar(calendarEl, {
+                locale: 'pt-br',
+                initialView: 'dayGridMonth',
+                height: 'auto',
 
-                    locale: 'pt-br',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
 
-                    initialView: 'dayGridMonth',
+                buttonText: {
+                    today: 'Hoje',
+                    month: 'Mês',
+                    week: 'Semana',
+                    day: 'Dia'
+                },
 
-                    height: 'auto',
+                events: eventos,
 
-                    headerToolbar: {
-                        left: 'prev,next today',
-                        center: 'title',
-                        right: 'dayGridMonth,timeGridWeek,timeGridDay'
-                    },
+                eventClick: function (info) {
 
-                    buttonText: {
-                        today: 'Hoje',
-                        month: 'Mês',
-                        week: 'Semana',
-                        day: 'Dia'
-                    },
+                    const consulta = consultasSalvas.find(function (item) {
+                        return String(item.id) === info.event.id;
+                    });
 
-                    events: eventos,
-
-
-                    /* =========================================
-                       CLIQUE NA CONSULTA
-                    ========================================= */
-
-                    eventClick: function (info) {
-
-                        const consulta =
-                            consultasSalvas.find(function (item) {
-                                return item.id === info.event.id;
-                            });
-
-                        if (!consulta) {
-                            return;
-                        }
-
-                        alert(
-                            'Consulta\n\n' +
-                            'Paciente: ' + consulta.paciente + '\n' +
-                            'Data: ' + consulta.data.split('-').reverse().join('/') + '\n' +
-                            'Horário: ' + consulta.horario + '\n' +
-                            'Tipo: ' + consulta.tipo
-                        );
-
+                    if (!consulta) {
+                        return;
                     }
 
-                });
+                    alert(
+                        'Consulta\n\n' +
+                        'Paciente: ' + consulta.paciente + '\n' +
+                        'Data: ' + consulta.data.split('-').reverse().join('/') + '\n' +
+                        'Horário: ' + consulta.horario + '\n' +
+                        'Tipo: ' + consulta.tipo
+                    );
 
+                }
+
+            });
 
             calendar.render();
 
@@ -910,60 +1272,87 @@
                ESTATÍSTICAS
             ========================================= */
 
-            const hoje =
-                new Date().toISOString().split('T')[0];
+            const hoje = new Date().toISOString().split('T')[0];
 
+            const consultasHoje = consultasSalvas.filter(function (consulta) {
+                return consulta.data === hoje;
+            });
 
-            const consultasHoje =
-                consultasSalvas.filter(function (consulta) {
+            const proximasConsultas = consultasSalvas.filter(function (consulta) {
+                return consulta.data >= hoje;
+            });
 
-                    return consulta.data === hoje;
+            const pacientes = new Set(
+                consultasSalvas.map(function (consulta) {
+                    return consulta.paciente.trim().toLowerCase();
+                })
+            );
 
-                });
-
-
-            const proximasConsultas =
-                consultasSalvas.filter(function (consulta) {
-
-                    return consulta.data >= hoje;
-
-                });
-
-
-            const pacientes =
-                new Set(
-                    consultasSalvas.map(function (consulta) {
-                        return consulta.paciente.trim().toLowerCase();
-                    })
-                );
-
-
-            const retornos =
-                consultasSalvas.filter(function (consulta) {
-
-                    return consulta.tipo
-                        .toLowerCase()
-                        .includes('retorno');
-
-                });
-
+            const retornos = consultasSalvas.filter(function (consulta) {
+                return consulta.tipo.toLowerCase().includes('retorno');
+            });
 
             document.getElementById('consultasHoje').textContent =
                 consultasHoje.length;
 
-
             document.getElementById('proximasConsultas').textContent =
                 proximasConsultas.length;
 
-
             document.getElementById('pacientesAgendados').textContent =
                 pacientes.size;
-
 
             document.getElementById('retornos').textContent =
                 retornos.length;
 
         });
+
+
+        /* =========================================
+           FUNÇÕES DO SUPORTE
+        ========================================= */
+
+        function openSupport() {
+            const overlay = document.getElementById('supportOverlay');
+
+            overlay.classList.add('show');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSupport() {
+            const overlay = document.getElementById('supportOverlay');
+
+            overlay.classList.remove('show');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // Fechar ao clicar fora da modal.
+        document.getElementById('supportOverlay').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeSupport();
+            }
+        });
+
+        // Fechar com ESC.
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeSupport();
+            }
+        });
+
+        // Abrir e fechar perguntas frequentes.
+        document.querySelectorAll('.faq-question').forEach(question => {
+
+            question.addEventListener('click', () => {
+
+                const item = question.parentElement;
+                item.classList.toggle('open');
+
+            });
+
+        });
+
     </script>
 
 </body>
