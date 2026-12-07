@@ -180,7 +180,7 @@ export default function TelaCintaCardiaca({ tela, setTela }) {
     }
 
     carregarPaciente();
-  }, [iniciarMonitoramento()]);
+  }, []);
 
   useEffect(() => {
     if (!conectado || !idPaciente) {
