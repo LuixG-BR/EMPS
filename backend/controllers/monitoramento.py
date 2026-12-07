@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from models.monitoramento import Monitoramento
 from models.paciente import Paciente
 from schemas.monitoramento import MonitoramentoCreate
+from services.notificacoes import enviar_notificacao_emergencia
 
 
 # LIMITES EXPERIMENTAIS DO MPU6050
@@ -134,6 +135,14 @@ def registrar_monitoramento(
     db.add(novo)
     db.commit()
     db.refresh(novo)
+    
+    # Envia notificação somente em situações de emergência.
+    if status.startswith("Emergencia"):
+        enviar_notificacao_emergencia(
+        db=db,
+        paciente=paciente,
+        status=status
+    )
 
     return novo
 
