@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -222,7 +221,7 @@
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             padding: 0 30px;
             z-index: 999;
         }
@@ -239,10 +238,12 @@
         .profile {
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: flex-end;
+            gap: 16px;
             text-decoration: none;
             cursor: pointer;
             min-width: 0;
+            margin-left: auto;
         }
 
         .profile-avatar {
@@ -915,14 +916,17 @@
 
         <a href="editar.html" class="profile" title="Editar perfil">
 
+            <div class="profile-info">
+                <strong id="profileName">Olá, carregando...</strong>
+            </div>
+
             <div class="profile-avatar" id="profileAvatar">
                 DR
             </div>
 
-            <div class="profile-info">
-                <strong id="profileName">Olá, carregando...</strong>
-                <span id="profileSpecialty"></span>
-            </div>
+            <i data-lucide="chevron-down" class="profile-arrow"></i>
+
+        </a>
 
         </a>
 
@@ -1059,7 +1063,8 @@
                     </button>
 
                     <div class="faq-answer">
-                        Na lista de pacientes, selecione o paciente desejado para acessar as informações disponíveis no sistema.
+                        Na lista de pacientes, selecione o paciente desejado para acessar as informações disponíveis no
+                        sistema.
                     </div>
                 </div>
 
@@ -1070,7 +1075,8 @@
                     </button>
 
                     <div class="faq-answer">
-                        Acesse <strong>Agenda</strong> no menu lateral. Nessa tela é possível visualizar e gerenciar os compromissos cadastrados.
+                        Acesse <strong>Agenda</strong> no menu lateral. Nessa tela é possível visualizar e gerenciar os
+                        compromissos cadastrados.
                     </div>
                 </div>
 
@@ -1081,7 +1087,8 @@
                     </button>
 
                     <div class="faq-answer">
-                        Acesse <strong>Alertas</strong> no menu lateral. O ícone de sino também indica quando existem notificações disponíveis.
+                        Acesse <strong>Alertas</strong> no menu lateral. O ícone de sino também indica quando existem
+                        notificações disponíveis.
                     </div>
                 </div>
 
@@ -1126,58 +1133,102 @@
            MESMA LÓGICA DO PERFIL.HTML
         ========================================= */
 
-        function aplicarDadosProfissional() {
+
+        async function aplicarDadosProfissional() {
+
+            const avatar = document.getElementById("profileAvatar");
+            const nome = document.getElementById("profileName");
+
+            let perfil = {};
+
+            try {
+                perfil = JSON.parse(localStorage.getItem("empsProfile")) || {};
+            } catch (erro) {
+                console.error("Erro ao recuperar perfil:", erro);
+            }
+
+            function gerarIniciais(nomeCompleto) {
+                const partes = (nomeCompleto || "Profissional")
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean);
+
+                return partes.length > 1
+                    ? (partes[0][0] + partes[partes.length - 1][0]).toUpperCase()
+                    : partes[0].substring(0, 2).toUpperCase();
+            }
+
+            function atualizarNome(nomeProfissional) {
+                nome.textContent = nomeProfissional
+                    ? "Olá, " + nomeProfissional
+                    : "Olá, Profissional";
+            }
+
+            function atualizarFoto(foto, nomeProfissional) {
+
+                avatar.innerHTML = "";
+
+                if (foto) {
+                    const img = document.createElement("img");
+
+                    img.src = foto;
+                    img.alt = "Foto do profissional";
+
+                    img.onerror = function () {
+                        avatar.textContent = gerarIniciais(nomeProfissional);
+                    };
+
+                    avatar.appendChild(img);
+
+                } else {
+                    avatar.textContent = gerarIniciais(nomeProfissional);
+                }
+            }
+
+            atualizarNome(perfil.name);
+            atualizarFoto(perfil.photo, perfil.name);
+
+            const token = localStorage.getItem("token");
+
+            if (!token) return;
 
             try {
 
-                const savedProfile = JSON.parse(
-                    localStorage.getItem("empsProfile")
+                const resposta = await fetch(
+                    "https://emps-backend-17ip.onrender.com/usuarios/me",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": "Bearer " + token,
+                            "Content-Type": "application/json"
+                        }
+                    }
                 );
 
-                if (!savedProfile) {
-                    return;
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar profissional na API.");
                 }
 
-                /* NOME */
+                const dados = await resposta.json();
 
-                if (savedProfile.name) {
+                const nomeAPI = dados.nome ||
+                    dados.usuario?.nome ||
+                    dados.profissional?.nome;
 
-                    document.getElementById("profileName").textContent =
-                        "Olá, " + savedProfile.name;
-
-                    const partesNome = savedProfile.name
-                        .trim()
-                        .split(/\s+/)
-                        .filter(Boolean);
-
-                    const iniciais = partesNome.length > 1
-                        ? partesNome[0][0] + partesNome[partesNome.length - 1][0]
-                        : partesNome[0].substring(0, 2);
-
-                    document.getElementById("profileAvatar").textContent =
-                        iniciais.toUpperCase();
-
+                if (nomeAPI) {
+                    perfil.name = nomeAPI;
                 }
 
-                /* FOTO */
+                atualizarNome(perfil.name);
+                atualizarFoto(perfil.photo, perfil.name);
 
-                if (savedProfile.photo) {
-
-                    document.getElementById("profileAvatar").innerHTML =
-                        `<img src="${savedProfile.photo}" alt="Foto do profissional">`;
-
-                }
+                localStorage.setItem("empsProfile", JSON.stringify(perfil));
 
             } catch (erro) {
-
-                console.error(
-                    "Erro ao aplicar dados do profissional:",
-                    erro
-                );
-
+                console.error("Erro ao carregar profissional:", erro);
             }
-
         }
+
 
 
         document.addEventListener('DOMContentLoaded', function () {
